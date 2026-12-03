@@ -1418,7 +1418,9 @@ void EnSob1_InitShop(EnSob1* this, PlayState* play) {
         this->actor.world.pos.y += posOffset->y;
         this->actor.world.pos.z += posOffset->z;
         shopItems = sShops[this->shopType];
-        if ((this->shopType == BOMB_SHOP) && CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG)) {
+        if ((this->shopType == BOMB_SHOP) &&
+            GameInteractor_Should(VB_EN_SOB1_HAS_BIGGER_BOMB_BAG,
+                                  CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG))) {
             sShops[this->shopType][0].shopItemId = SI_BOMB_BAG_30_2;
         }
 

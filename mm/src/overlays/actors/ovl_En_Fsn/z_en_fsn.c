@@ -319,8 +319,9 @@ void EnFsn_CursorLeftRight(EnFsn* this) {
 
 s16 EnFsn_GetSpecialItemId(void) {
     if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_BOUGHT_CURIOSITY_SHOP_SPECIAL_ITEM) && (CURRENT_DAY == 3)) {
-        if (!CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
-            !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)) {
+        if (GameInteractor_Should(VB_EN_FSN_HAS_BIGGER_BOMB_BAG,
+                                  !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) &&
+                                      !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD))) {
             return SI_BOMB_BAG_30_1;
         }
         return SI_MASK_ALL_NIGHT;

@@ -801,6 +801,22 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*ObjUm`
+    VB_FULL_CREMIA_ESCORT,
+
+    // #### `result`
+    // ```c
+    // !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)
+    // ```
+    // #### `args`
+    // - None
+    VB_EN_FSN_HAS_BIGGER_BOMB_BAG,
+
+    // #### `result`
+    // ```c
     // false
     // ```
     // #### `args`
@@ -824,6 +840,14 @@ typedef enum {
     // - `*EnGs`
     // - `*PlayState`
     VB_EN_GS_FINISH_OCARINA_ON_RESET,
+
+    // #### `result`
+    // ```c
+    // CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG)
+    // ```
+    // #### `args`
+    // - None
+    VB_EN_SOB1_HAS_BIGGER_BOMB_BAG,
 
     // #### `result`
     // ```c
@@ -886,6 +910,14 @@ typedef enum {
     // #### `args`
     // - `*EnGeg`
     VB_GIVE_DON_GERO_MASK,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_GIVE_ESCORT_REWARD,
 
     // unused
     VB_GIVE_HONEY_DARLING_REWARD,
@@ -1249,6 +1281,14 @@ typedef enum {
     // true
     // ```
     // #### `args`
+    // - `*EnDoor`
+    VB_DOOR_IS_LOCKED,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
     // - `*f32`
     // TODO: Convert to event
     VB_HOOKSHOT_SET_SPEED,
@@ -1596,6 +1636,15 @@ typedef enum {
     // #### `args`
     // - None
     VB_MSG_PLAY_INPUT_COUNT_SOUND,
+
+    // #### `result`
+    // ```c
+    //
+    // ```
+    // #### `args`
+    // - `*Actor`
+    // - `s16 itemId`
+    VB_MSG_SCRIPT_CHECK_ITEM,
 
     // #### `result`
     // ```c
@@ -2080,6 +2129,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // SCRIPT_TIME_NOW < SCRIPT_TIME(14, 18)
+    // ```
+    // #### `args`
+    // - None
+    VB_PREVENT_SETUP_MIDNIGHT_MEETING,
+
+    // #### `result`
+    // ```c
     // true
     // ```
     // #### `args`
@@ -2247,6 +2304,14 @@ typedef enum {
     // - `*Player`
     // - `u32` (damage flags)
     VB_SET_PLAYER_CYLINDER_OC_FLAGS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - None
+    VB_SET_WINDFISH_FLAGS,
 
     // #### `result`
     // ```c

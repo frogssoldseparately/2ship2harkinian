@@ -94,6 +94,7 @@ void InitEnZotBehavior();
 void InitEnZowBehavior();
 void InitItemBHeartBehavior();
 void InitItemGetBehavior();
+void InitNpcSoulsBehavior();
 void InitObjCombBehavior();
 void InitObjKibakoBehavior();
 void InitObjGrassBehavior();

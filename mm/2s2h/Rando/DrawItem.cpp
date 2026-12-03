@@ -681,6 +681,80 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_ENEMY_WOLFOS:
             DrawSoul(randoItemId);
             break;
+        case RI_SOUL_NPC_ANJU:
+        case RI_SOUL_NPC_ANJUS_GRANDMA:
+        case RI_SOUL_NPC_ANJUS_MOTHER:
+        case RI_SOUL_NPC_BANK_TELLER:
+        case RI_SOUL_NPC_BEAN_SELLER:
+        case RI_SOUL_NPC_BEAVERS:
+        case RI_SOUL_NPC_BIGGORON:
+        case RI_SOUL_NPC_BOMB_SHOP_LADY:
+        case RI_SOUL_NPC_BOMBERS:
+        case RI_SOUL_NPC_CARPENTERS:
+        case RI_SOUL_NPC_COWS:
+        case RI_SOUL_NPC_CREMIA:
+        case RI_SOUL_NPC_CUCCOS:
+        case RI_SOUL_NPC_CURIOSITY_SHOP_MAN:
+        case RI_SOUL_NPC_DAMPE:
+        case RI_SOUL_NPC_DARMANI:
+        case RI_SOUL_NPC_DEKU_BUTLER:
+        case RI_SOUL_NPC_DEKU_KING:
+        case RI_SOUL_NPC_DEKU_PRINCESS:
+        case RI_SOUL_NPC_DEKUS:
+        case RI_SOUL_NPC_DOGS:
+        case RI_SOUL_NPC_FLAT_SHARP:
+        case RI_SOUL_NPC_GABORA:
+        case RI_SOUL_NPC_GORMAN_BROS:
+        case RI_SOUL_NPC_GORMAN:
+        case RI_SOUL_NPC_GORON_ELDER:
+        case RI_SOUL_NPC_GORON_ELDERS_SON:
+        case RI_SOUL_NPC_GORONS:
+        case RI_SOUL_NPC_GROG:
+        case RI_SOUL_NPC_GURU_GURU:
+        case RI_SOUL_NPC_HONEY_AND_DARLING:
+        case RI_SOUL_NPC_JUGGLERS:
+        case RI_SOUL_NPC_KAEPORA_GAEBORA:
+        case RI_SOUL_NPC_KAFEI:
+        case RI_SOUL_NPC_KAMARO:
+        case RI_SOUL_NPC_KEATON:
+        case RI_SOUL_NPC_KOTAKE:
+        case RI_SOUL_NPC_KOUME:
+        case RI_SOUL_NPC_LOTTERY_SHOP_PERSON:
+        case RI_SOUL_NPC_LULU:
+        case RI_SOUL_NPC_MADAME_AROMA:
+        case RI_SOUL_NPC_MAMAMU_YAN:
+        case RI_SOUL_NPC_MARINE_RESEARCHER:
+        case RI_SOUL_NPC_MAYOR_DOTOUR:
+        case RI_SOUL_NPC_MAYORS_RECEPTIONIST:
+        case RI_SOUL_NPC_MIKAU:
+        case RI_SOUL_NPC_MONKEYS:
+        case RI_SOUL_NPC_MR_BARTEN:
+        case RI_SOUL_NPC_PAMELA_AND_FATHER:
+        case RI_SOUL_NPC_PIERRE:
+        case RI_SOUL_NPC_PLAYGROUND_SCRUB:
+        case RI_SOUL_NPC_POSTMAN:
+        case RI_SOUL_NPC_PROFESSOR_SHIKASHI:
+        case RI_SOUL_NPC_ROMANI:
+        case RI_SOUL_NPC_ROSA_SISTERS:
+        case RI_SOUL_NPC_SAKON:
+        case RI_SOUL_NPC_SCRUB_SALESMEN:
+        case RI_SOUL_NPC_SHIRO:
+        case RI_SOUL_NPC_SHOOTING_GALLERY_GUY:
+        case RI_SOUL_NPC_SHOPKEEPERS:
+        case RI_SOUL_NPC_SOLDIERS:
+        case RI_SOUL_NPC_SPIRIT_HOUSE_OWNER:
+        case RI_SOUL_NPC_SWAMP_CURSED_MAN:
+        case RI_SOUL_NPC_SWORDSMAN:
+        case RI_SOUL_NPC_TALKING_GIBDOS:
+        case RI_SOUL_NPC_TINGLE:
+        case RI_SOUL_NPC_TOILET_HAND:
+        case RI_SOUL_NPC_TOTO:
+        case RI_SOUL_NPC_TOURIST_GUIDE:
+        case RI_SOUL_NPC_TREASURE_CHEST_SHOP_GIRL:
+        case RI_SOUL_NPC_ZORAS:
+        case RI_SOUL_NPC_ZUBORA:
+            DrawWolfos();
+            break;
         case RI_SOUL_BOSS_GOHT:
             DrawGoht();
             break;

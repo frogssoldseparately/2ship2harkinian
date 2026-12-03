@@ -773,7 +773,10 @@ void EnDoor_Idle(EnDoor* this, PlayState* play) {
                 } else if ((this->doorType == ENDOOR_TYPE_SCHEDULE) && (playerPosRelToDoor.z > 0.0f)) {
                     ScheduleOutput scheduleOutput;
 
-                    if (Schedule_RunScript(play, sDoorSchedules[this->typeVar.schType], &scheduleOutput)) {
+                    if (GameInteractor_Should(
+                            VB_DOOR_IS_LOCKED,
+                            Schedule_RunScript(play, sDoorSchedules[this->typeVar.schType], &scheduleOutput), this,
+                            &scheduleOutput)) {
                         this->knobDoor.dyna.actor.textId = scheduleOutput.result + 0x1800;
 
                         // 0x1821: Player is a member of the Milk bar
