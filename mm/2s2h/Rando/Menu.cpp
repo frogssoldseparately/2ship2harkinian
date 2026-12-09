@@ -1265,7 +1265,7 @@ static void DrawItemPoolTab() {
     ItemPoolCheckbox("NPC Souls", RO_SHUFFLE_NPC_SOULS,
                      "Adds the \"souls\" of all NPCs to the item pool. An NPC will be spawn until its corresponding "
                      "soul has been obtained.",
-                     RI_SOUL_NPC_ZUBORA - RI_SOUL_NPC_ANJU + 1);
+                     RI_SOUL_NPC_ZORAS - RI_SOUL_NPC_ANJU + 1);
     UIWidgets::EndCard();
 
     UIWidgets::BeginCard("itemPoolTime");
