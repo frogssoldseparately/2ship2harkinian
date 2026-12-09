@@ -113,6 +113,7 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_BJT,          RI_SOUL_NPC_TOILET_HAND },
     { ACTOR_EN_TOTO,         RI_SOUL_NPC_TOTO },
     { ACTOR_EN_SHN,          RI_SOUL_NPC_TOURIST_GUIDE },
+    { ACTOR_EN_ANI,          RI_SOUL_NPC_TOWNSPEOPLE },
     { ACTOR_EN_AH,           RI_SOUL_NPC_TOWNSPEOPLE },
     { ACTOR_EN_JA,           RI_SOUL_NPC_TOWNSPEOPLE },
     { ACTOR_EN_RECEPGIRL,    RI_SOUL_NPC_TOWNSPEOPLE },
@@ -193,6 +194,27 @@ void PreventBalladFlags(FlagType flagType, u32 flag) {
 
 void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     bool shouldRegister = IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS];
+
+    // Due to there being no checks in the main hall without zoras, there's no way to get Zoras soul after these doors
+    // are initialized and thus no need to recheck without another init.
+    COND_ID_HOOK(OnActorInit, ACTOR_EN_DOOR, shouldRegister, [](Actor* actor) {
+        EnDoor* enDoor = (EnDoor*)actor;
+        s32 params = actor->params;
+        // All Zora Hall doors except the shop door
+        if (gPlayState->sceneId == SCENE_33ZORACITY && (params >> 10) < 4 && IsNpcSoulMissing(RI_SOUL_NPC_ZORAS)) {
+            // Persistently locked with a fitting vanilla message.
+            actor->params |= (ENDOOR_TYPE_SCHEDULE << 7);
+            enDoor->doorType = ENDOOR_TYPE_SCHEDULE;
+            enDoor->typeVar.schType = ENDOOR_SCH_TYPE_DAMPES_HOUSE;
+        }
+    });
+
+    COND_ID_HOOK(
+        OnActorEntryHalfDaysBits, ACTOR_OBJ_HUGEBOMBIWA, shouldRegister, [](ActorEntry* entry, s32* halfDayBits) {
+            if (gPlayState->sceneId == SCENE_ROMANYMAE && IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS)) {
+                *halfDayBits = HALFDAYBIT_ALL;
+            }
+        });
 
     COND_HOOK(ShouldActorDraw, shouldRegister, [](Actor* actor, bool* should) {
         RandoItemId randoItemId = GetNpcSoulItem((ActorId)actor->id);
