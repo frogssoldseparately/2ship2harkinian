@@ -374,7 +374,6 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_BANK_TELLER:
         case RI_SOUL_NPC_BEAN_SELLER:
         case RI_SOUL_NPC_BEAVERS:
-        case RI_SOUL_NPC_BIGGORON:
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
         case RI_SOUL_NPC_BOMBERS:
         case RI_SOUL_NPC_BUTTERFLIES:

@@ -485,6 +485,87 @@ void DrawSoul(RandoItemId randoItemId) {
     }
 }
 
+// clang-format off
+std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
+    { RI_SOUL_NPC_ANJU,                     DrawAnju },
+    { RI_SOUL_NPC_ANJUS_GRANDMA,            DrawAnjusGrandma },
+    { RI_SOUL_NPC_BANK_TELLER,              DrawBankTeller },
+    { RI_SOUL_NPC_BEAN_SELLER,              DrawBeanSeller },
+    { RI_SOUL_NPC_BEAVERS,                  DrawBeavers },
+    { RI_SOUL_NPC_BOMB_SHOP_LADY,           DrawBombShopLady },
+    { RI_SOUL_NPC_BOMBERS,                  DrawBombers },
+    { RI_SOUL_NPC_BUTTERFLIES,              DrawButterflies },
+    { RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS,  DrawCarpenterAndSoldier },
+    { RI_SOUL_NPC_COWS,                     DrawCow },
+    { RI_SOUL_NPC_CREMIA,                   DrawCremia },
+    { RI_SOUL_NPC_CUCCOS,                   DrawCucco },
+    { RI_SOUL_NPC_CURIOSITY_SHOP_MAN,       DrawCuriosityShopMan },
+    { RI_SOUL_NPC_DAMPE,                    DrawDampe },
+    { RI_SOUL_NPC_DARMANI,                  DrawDarmani },
+    { RI_SOUL_NPC_DEKU_BUTLER,              DrawDekuButler },
+    { RI_SOUL_NPC_DEKU_KING,                DrawDekuKing },
+    { RI_SOUL_NPC_DEKU_PRINCESS,            DrawDekuPrincess },
+    { RI_SOUL_NPC_DEKUS,                    DrawDekus },
+    { RI_SOUL_NPC_DOGS,                     DrawDog },
+    { RI_SOUL_NPC_FISHERMAN,                DrawFisherman },
+    { RI_SOUL_NPC_FLAT_SHARP,               DrawFlat },
+    { RI_SOUL_NPC_FROGS,                    DrawFrog },
+    { RI_SOUL_NPC_GABORA_AND_ZUBORA,        DrawGaboraAndZubora },
+    { RI_SOUL_NPC_GORMAN_BROS,              DrawGormanBros },
+    { RI_SOUL_NPC_GORMAN,                   DrawGorman },
+    { RI_SOUL_NPC_GORON_ELDER,              DrawGoronElder },
+    { RI_SOUL_NPC_GORON_ELDERS_SON,         DrawGoronEldersSon },
+    { RI_SOUL_NPC_GORONS,                   DrawGorons },
+    { RI_SOUL_NPC_GROG,                     DrawGrog },
+    { RI_SOUL_NPC_GURU_GURU,                DrawGuruGuru },
+    { RI_SOUL_NPC_HONEY_AND_DARLING,        DrawHoneyAndDarling },
+    { RI_SOUL_NPC_KAEPORA_GAEBORA,          DrawKaeporaGaebora },
+    { RI_SOUL_NPC_KAFEI,                    DrawKafei },
+    { RI_SOUL_NPC_KAMARO,                   DrawKamaro },
+    { RI_SOUL_NPC_KEATON,                   DrawKeaton },
+    { RI_SOUL_NPC_KOTAKE,                   DrawKotake },
+    { RI_SOUL_NPC_KOUME,                    DrawKoume },
+    { RI_SOUL_NPC_LOTTERY_SHOP_PERSON,      DrawLotteryShopPerson },
+    { RI_SOUL_NPC_MADAME_AROMA,             DrawMadameAroma },
+    { RI_SOUL_NPC_MAMAMU_YAN,               DrawMamamuYan },
+    { RI_SOUL_NPC_MARINE_RESEARCHER,        DrawMarineResearcher },
+    { RI_SOUL_NPC_MAYOR_DOTOUR,             DrawMayorDotour },
+    { RI_SOUL_NPC_MIKAU,                    DrawMikau },
+    { RI_SOUL_NPC_MONKEYS,                  DrawMonkey },
+    { RI_SOUL_NPC_MR_BARTEN,                DrawMrBarten },
+    { RI_SOUL_NPC_PAMELA_AND_FATHER,        DrawPamelaAndFather },
+    { RI_SOUL_NPC_PIERRE,                   DrawPierre },
+    { RI_SOUL_NPC_PLAYGROUND_SCRUB,         DrawPlaygroundScrub },
+    { RI_SOUL_NPC_POSTMAN,                  DrawPostman },
+    { RI_SOUL_NPC_PROFESSOR_SHIKASHI,       DrawProfessorShikashi },
+    { RI_SOUL_NPC_ROMANI,                   DrawRomani },
+    { RI_SOUL_NPC_ROSA_SISTERS,             DrawRosaSisters },
+    { RI_SOUL_NPC_SAKON,                    DrawSakon },
+    { RI_SOUL_NPC_SCRUB_SALESMEN,           DrawScrubSalesman },
+    { RI_SOUL_NPC_SHIRO,                    DrawShiro },
+    { RI_SOUL_NPC_SHOOTING_GALLERY_GUYS,    DrawShootingGalleryGuy },
+    { RI_SOUL_NPC_SHOPKEEPERS,              DrawShopkeepers },
+    { RI_SOUL_NPC_SPIDER_HOUSE_MEN,         DrawSpiderHouseMan },
+    { RI_SOUL_NPC_SPIRIT_HOUSE_OWNER,       DrawSpiritHouseOwner },
+    { RI_SOUL_NPC_SWORDSMAN,                DrawSwordsman },
+    { RI_SOUL_NPC_TALKING_GIBDOS,           DrawTalkingGibdo },
+    { RI_SOUL_NPC_TINGLE,                   DrawTingle },
+    { RI_SOUL_NPC_TOILET_HAND,              DrawToiletHand },
+    { RI_SOUL_NPC_TOTO,                     DrawToto },
+    { RI_SOUL_NPC_TOURIST_GUIDE,            DrawTouristGuide },
+    { RI_SOUL_NPC_TOWNSPEOPLE,              DrawTownspeople },
+    { RI_SOUL_NPC_TREASURE_CHEST_SHOP_GIRL, DrawTreasureChestShopGirl },
+    { RI_SOUL_NPC_ZORAS,                    DrawZoras },
+};
+// clang-format on
+
+void DrawNpcSoul(RandoItemId randoItemId) {
+    auto it = npcSoulDrawMap.find(randoItemId);
+    if (it != npcSoulDrawMap.end()) {
+        it->second();
+    }
+}
+
 void DrawSparkles(RandoItemId randoItemId, Actor* actor) {
     if (actor == NULL) {
         return;
@@ -686,7 +767,6 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_BANK_TELLER:
         case RI_SOUL_NPC_BEAN_SELLER:
         case RI_SOUL_NPC_BEAVERS:
-        case RI_SOUL_NPC_BIGGORON:
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
         case RI_SOUL_NPC_BOMBERS:
         case RI_SOUL_NPC_BUTTERFLIES:
@@ -751,7 +831,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_TOWNSPEOPLE:
         case RI_SOUL_NPC_TREASURE_CHEST_SHOP_GIRL:
         case RI_SOUL_NPC_ZORAS:
-            DrawWolfos();
+            DrawNpcSoul(randoItemId);
             break;
         case RI_SOUL_BOSS_GOHT:
             DrawGoht();

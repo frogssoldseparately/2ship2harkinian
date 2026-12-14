@@ -237,7 +237,6 @@ std::map<RandoItemId, RandoStaticItem> Items = {
     RI(RI_SOUL_NPC_BANK_TELLER,                 "the", "Soul of Bank Teller",                                           RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BEAN_SELLER,                 "the", "Soul of Bean Seller",                                           RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BEAVERS,                     "the", "Soul of Beavers",                                               RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
-    RI(RI_SOUL_NPC_BIGGORON,                    "the", "Soul of Biggoron",                                              RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BOMB_SHOP_LADY,              "the", "Soul of Bomb Shop Lady",                                        RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BOMBERS,                     "the", "Soul of Bombers",                                               RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
     RI(RI_SOUL_NPC_BUTTERFLIES,                 "the", "Soul of Butterflies",                                           RITYPE_LESSER, ITEM_NONE, GI_NONE, GID_NONE),
