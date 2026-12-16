@@ -1,10 +1,9 @@
 #include "DrawFuncs.h"
 #include "2s2h/Enhancements/FrameInterpolation/FrameInterpolation.h"
 #include "BenPort.h"
+#include "libultraship/bridge/consolevariablebridge.h"
 
 #include "2s2h/BenGui/CosmeticEditor.h"
-#include "libultraship/bridge/consolevariablebridge.h"
-#include <spdlog/spdlog.h>
 
 extern "C" {
 #include <functions.h>
@@ -91,7 +90,8 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Beavers */           #include "assets/objects/object_az/object_az.h"
 /* Bomb Shop Lady */    #include "assets/objects/object_bba/object_bba.h"
 /* Bombers */           #include "assets/objects/object_cs/object_cs.h"
-/* Bomber Bandana */    #include "assets/overlays/ovl_En_Bomjima/ovl_En_Bomjima.h"
+/* Bomber Bandanas */   #include "assets/overlays/ovl_En_Bombers/ovl_En_Bombers.h"
+/* Bomber Jim Bandana */ #include "assets/overlays/ovl_En_Bomjima/ovl_En_Bomjima.h"
 /* Butterfly */         #include "assets/objects/gameplay_field_keep/gameplay_field_keep.h"
 /* Carpenter Muto */    #include "assets/objects/object_toryo/object_toryo.h"
 /* Cow */               #include "assets/objects/object_cow/object_cow.h"
@@ -105,6 +105,7 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Deku Princess */     #include "assets/objects/object_dnq/object_dnq.h"
 /* Deku Guard */        #include "assets/objects/object_dnk/object_dnk.h"
 /* Dog */               #include "assets/objects/object_dog/object_dog.h"
+/* Evan */              #include "assets/objects/object_zos/object_zos.h"
 /* Fisherman */         #include "assets/objects/object_tsn/object_tsn.h"
 /* Flat */              #include "assets/objects/object_po_composer/object_po_composer.h"
 /* Frog */              #include "assets/objects/object_fr/object_fr.h"
@@ -126,6 +127,7 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Lottery Shop Person */ #include "assets/objects/object_kujiya/object_kujiya.h"
 /* Madame Aroma */      #include "assets/objects/object_al/object_al.h"
 /* Mamamu Yan */        #include "assets/objects/object_aob/object_aob.h"
+/* Man in Tree */       #include "assets/objects/object_ani/object_ani.h"
 /* Marine Researcher */ #include "assets/objects/object_mk/object_mk.h"
 /* Mayor Dotour */      #include "assets/objects/object_dt/object_dt.h"
 /* Mikau */             #include "assets/objects/object_zog/object_zog.h"
@@ -143,7 +145,12 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Shiro */             #include "assets/objects/object_sdn/object_sdn.h"
 /* Shooting Gallery Man */ #include "assets/objects/object_shn/object_shn.h"
 /* Shopkeeper Bomb */   #include "assets/objects/object_rsn/object_rsn.h"
-/* Spider House Man */  #include "assets/objects/object_ssh/object_ssh.h"
+/* Shopkeeper Goron */  #include "assets/objects/object_mastergolon/object_mastergolon.h"
+/* Shopkeeper Zora */   #include "assets/objects/object_masterzoora/object_masterzoora.h"
+/* Soldier Viscen */    #include "assets/objects/object_bai/object_bai.h"
+/* Spider House Cursed */ #include "assets/objects/object_ssh/object_ssh.h"
+/* Spider House Ocean */ #include "assets/objects/object_sth/object_sth.h"
+/* Spider House Ocean */ #include "assets/overlays/ovl_En_Sth/ovl_En_Sth.h"
 /* Spirit House Owner */ #include "assets/objects/object_ps/object_ps.h"
 /* Swordmaster */       #include "assets/objects/object_js/object_js.h"
 // /* Talking Gibdo */     #include "assets/objects/object_rd/object_rd.h"
@@ -152,6 +159,7 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Toto */              #include "assets/objects/object_zm/object_zm.h"
 // /* Tourist Guide */     #include "assets/objects/object_shn/object_shn.h"
 /* Treasure Game Gal */ #include "assets/objects/object_bg/object_bg.h"
+/* Zora */              #include "assets/objects/object_zo/object_zo.h"
 /* Zora Lulu */         #include "assets/objects/object_zov/object_zov.h"
 
 // Clock
@@ -1408,6 +1416,11 @@ extern void DrawClock(RandoItemId randoItemId, Actor* actor) {
     CLOSE_DISPS(gPlayState->state.gfxCtx);
 }
 
+// JasonTODO: these functions need to be organized like the enemy draws above.
+// Group them into limb overrides, draw snippets (bombers, townspeople, etc.),
+// and then the actual draw functions. Maybe the snippets can be renamed like
+// DrawTownspeople_Juggler(), DrawBombers_Jim(), etc.
+
 void Shared_TransformLimbDraw(PlayState* play, s32 limbIndex, Actor* thisx) {
     // Even if this does nothing, it must exist, as TransformLimbDrawOpa is not null checked before invocation.
     // Used for any NPC soul that needs it.
@@ -1465,8 +1478,6 @@ extern void DrawBankTeller() {
     f32 scale = 0.01f;
     f32 yTrans = -2000.0f;
     f32 flameScale = 10.0f;
-    // uintptr_t envColor1 = (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 50, 80, 0, 0);
-    // uintptr_t envColor2 = (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 50, 80, 0, 0);
     SETUP_DRAW(OBJECT_BOJ_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1544,28 +1555,67 @@ extern void DrawBombShopLady() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
+s32 Shared_BombersOverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    // While this does also remove Jim's blowgun, he doesn't have it with him during hide and seek. Probably not a big
+    // deal.
+    if (limbIndex == OBJECT_CS_LIMB_0F || limbIndex == OBJECT_CS_LIMB_13 || limbIndex == OBJECT_CS_LIMB_14) {
+        *dList = NULL;
+    }
+    return false;
+}
+
+void DrawBomberGeneric(uintptr_t shirtTexture, uintptr_t bandanaTexture) {
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberEyeOpenTex);
+    SETUP_DRAW(OBJECT_CS_LIMB_MAX);
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Gfx_SetupDL25_Xlu(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(OBJECT_CS_LIMB_MAX, gBomberSkel, gBomberIdleAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    gSPSegment(POLY_OPA_DISP++, 0x09, shirtTexture);
+    gSPSegment(POLY_OPA_DISP++, 0x0A, bandanaTexture);
+    Scene_SetRenderModeXlu(gPlayState, 0, 1);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          Shared_BombersOverrideLimbDraw, NULL, NULL);
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
 extern void DrawBombers() {
+    static uintptr_t jimShirtTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberNumber1Tex);
+    static uintptr_t jimBandanaTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberJimRedBandanaDL);
+    static uintptr_t guardShirtTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberWhiteShirtBackTex);
+    static Gfx guardSetPrimColorDL[] = {
+        gsDPSetPrimColor(0, 0xFF, 198, 140, 0, 255),
+        gsSPEndDisplayList(),
+    };
+    static uintptr_t guardBandanaTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)&guardSetPrimColorDL);
+    static uintptr_t blueShirtTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberNumber2Tex);
+    static uintptr_t blueBandanaTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberBlueBandanaDL);
     f32 scale = 0.01f;
     f32 yTrans = -2000.0f;
     f32 flameScale = 10.0f;
-    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberEyeOpenTex);
-    static uintptr_t numberTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberNumber1Tex);
-    static uintptr_t bandanaTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberJimRedBandanaDL);
-    SETUP_DRAW(OBJECT_CS_LIMB_MAX);
-
-    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    Gfx_SetupDL25_Xlu(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(OBJECT_CS_LIMB_MAX, gBomberSkel, gBomberIdleAnim);
 
-    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
-    gSPSegment(POLY_OPA_DISP++, 0x09, numberTexture);
-    gSPSegment(POLY_OPA_DISP++, 0x0A, bandanaTexture);
-    Scene_SetRenderModeXlu(gPlayState, 0, 1);
-    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    // Each bomber uses the same skeleton and animation, but different textures.
+    // Jim in front
+    Matrix_Push();
+    Matrix_Translate(0, 0, 700.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(0, MTXMODE_APPLY);
+    DrawBomberGeneric(jimShirtTexture, jimBandanaTexture);
+    Matrix_Pop();
+    // Guard to the right
+    Matrix_Push();
+    Matrix_Translate(606.0f, 0, -350.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(120.0f), MTXMODE_APPLY);
+    DrawBomberGeneric(guardShirtTexture, guardBandanaTexture);
+    Matrix_Pop();
+    // Blue hat to the left
+    Matrix_Push();
+    Matrix_Translate(-606.0f, 0, -350.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(-120.0f), MTXMODE_APPLY);
+    DrawBomberGeneric(blueShirtTexture, blueBandanaTexture);
+    Matrix_Pop();
 
-    CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
@@ -1586,21 +1636,22 @@ extern void DrawButterflies() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
-extern void DrawCarpenterAndSoldier() {
-    f32 scale = 0.008f;
-    f32 yTrans = -2800.0f;
-    f32 flameScale = 13.0f;
+extern void DrawCarpenter() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 0.0f;
     SETUP_DRAW(OBJECT_TORYO_LIMB_MAX);
-
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(OBJECT_TORYO_LIMB_MAX, object_toryo_Skel_007150, object_toryo_Anim_000E50);
-
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
-
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawCow() {
@@ -1698,10 +1749,10 @@ extern void DrawDampe() {
 }
 
 extern void DrawDarmani() {
-    f32 scale = 0.005f;
-    ;
+    f32 scale = 0.01f;
     f32 yTrans = -4000.0f;
-    f32 flameScale = 20.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 2000.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_gg_Tex_009260);
     SETUP_DRAW(OBJECT_GG_LIMB_MAX);
 
@@ -1714,14 +1765,26 @@ extern void DrawDarmani() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    // JasonTODO: If there's a way to shift the flame, this one definitely needs it
+
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
+}
+
+s32 EnDno_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == DEKU_BUTLER_LIMB_PARASOL_HANDLE || limbIndex == DEKU_BUTLER_LIMB_PARASOL_UPPER_PETALS ||
+        limbIndex == DEKU_BUTLER_LIMB_PARASOL_LOWER_PETALS || limbIndex == DEKU_BUTLER_LIMB_PARASOL_MIDDLE_PETALS) {
+        *dList = NULL;
+    }
+    return false;
 }
 
 extern void DrawDekuButler() {
-    f32 scale = 0.008f;
-    f32 yTrans = -2400.0f;
-    f32 flameScale = 12.0f;
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 0.0f;
     SETUP_DRAW(DEKU_BUTLER_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1729,11 +1792,14 @@ extern void DrawDekuButler() {
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(DEKU_BUTLER_LIMB_MAX, gDekuButlerSkel, gDekuButlerIdleAnim);
 
-    // JasonTODO: Remove the umbrella limb
-    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnDno_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawDekuKing() {
@@ -1754,9 +1820,10 @@ extern void DrawDekuKing() {
 }
 
 extern void DrawDekuPrincess() {
-    f32 scale = 0.008f;
-    f32 yTrans = -2600.0f;
-    f32 flameScale = 12.0f;
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 0.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDekuPrincessEyeOpenTex);
     SETUP_DRAW(DEKU_PRINCESS_LIMB_MAX);
 
@@ -1770,13 +1837,17 @@ extern void DrawDekuPrincess() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawDekus() {
-    f32 scale = 0.008f;
-    f32 yTrans = -2400.0f;
-    f32 flameScale = 12.0f;
+    f32 scale = 0.01f;
+    f32 yTrans = -1200.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = -800.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDekuPalaceGuardEyeOpenTex);
     SETUP_DRAW(DEKU_PALACE_GUARD_LIMB_MAX);
 
@@ -1789,7 +1860,10 @@ extern void DrawDekus() {
     SkelAnime_DrawOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawDog() {
@@ -1808,6 +1882,29 @@ extern void DrawDog() {
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+}
+
+extern void DrawEvan() {
+    f32 scale = 0.01f;
+    f32 yTrans = -3200.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gEvanEyeOpenTex);
+    SETUP_DRAW(EVAN_LIMB_MAX);
+
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+    SETUP_FLEX_SKEL(EVAN_LIMB_MAX, gEvanSkel, gEvanTalkHandsOnHipsAnim);
+
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawFisherman() {
@@ -1884,9 +1981,10 @@ extern void DrawFrog() {
 }
 
 extern void DrawGaboraAndZubora() {
-    f32 scale = 0.005f;
-    f32 yTrans = -4000.0f;
-    f32 flameScale = 20.0f;
+    f32 scale = 0.006f;
+    f32 yTrans = -3400.0f;
+    f32 flameScale = 16.0f;
+    f32 flameOffset = 600.0f;
     SETUP_DRAW(OBJECT_KGY_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1894,45 +1992,74 @@ extern void DrawGaboraAndZubora() {
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(OBJECT_KGY_LIMB_MAX, object_kgy_Skel_00F910, object_kgy_Anim_004B98);
 
+    Matrix_Push();
+    Matrix_RotateYS(DEG_TO_BINANG(90.0f), MTXMODE_APPLY);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
-s32 EnIn_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+// Clothing colors on the two Gorman brothers depend on the step used in an animated material. Without an appropriate
+// way to smuggle information through the skeleton, this seems like a better alternative to duplicating the contents of
+// this function for each brother.
+s32 EnIn_OverrideLimbDraw(PlayState* play, s32 limbIndex, u32 animStep) {
     static uintptr_t unkTexture1 = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_in_Tex_0035E0);
     static uintptr_t unkTexture2 = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_in_Tex_003520);
     static AnimatedMaterial* gormanAnim =
         (AnimatedMaterial*)Lib_SegmentedToVirtual((TexturePtr)object_in_Matanimheader_001C30);
-
-    OPEN_DISPS(gPlayState->state.gfxCtx);
+    OPEN_DISPS(play->state.gfxCtx);
 
     if (limbIndex == OBJECT_IN_LIMB_10) {
         gSPSegment(POLY_OPA_DISP++, 0x08, unkTexture1);
         gSPSegment(POLY_OPA_DISP++, 0x09, unkTexture2);
     } else {
-        AnimatedMat_DrawStep(gPlayState, gormanAnim, 0);
+        AnimatedMat_DrawStep(play, gormanAnim, animStep);
     }
 
-    CLOSE_DISPS(gPlayState->state.gfxCtx);
-
+    CLOSE_DISPS(play->state.gfxCtx);
     return false;
+}
+
+s32 EnIn_YellowShirtOverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
+                                     Actor* thisx) {
+    return EnIn_OverrideLimbDraw(play, limbIndex, 0);
+}
+
+s32 EnIn_BlueShirtOverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    return EnIn_OverrideLimbDraw(play, limbIndex, 1);
 }
 
 extern void DrawGormanBros() {
     f32 scale = 0.01f;
     f32 yTrans = -2000.0f;
-    f32 flameScale = 10.0f;
+    f32 flameScale = 12.0f;
     SETUP_DRAW(OBJECT_IN_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(OBJECT_IN_LIMB_MAX, object_in_Skel_014EA8, object_in_Anim_001D10);
+    SETUP_FLEX_SKEL(OBJECT_IN_LIMB_MAX, object_in_Skel_014EA8, object_in_Anim_015918);
+
     gDPPipeSync(POLY_OPA_DISP++);
+    Matrix_Push();
+    Matrix_Translate(1100.0f, 0, 0, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(90.0f), MTXMODE_APPLY);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
-                          EnIn_OverrideLimbDraw, NULL, NULL);
+                          EnIn_YellowShirtOverrideLimbDraw, NULL, NULL);
+    Matrix_Pop();
+
+    gDPPipeSync(POLY_OPA_DISP++);
+    Matrix_Push();
+    Matrix_Translate(-1100.0f, 0, 0, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(-90.0f), MTXMODE_APPLY);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnIn_BlueShirtOverrideLimbDraw, NULL, NULL);
+    Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
@@ -1948,7 +2075,7 @@ extern void DrawGorman() {
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(OBJECT_IN2_LIMB_MAX, object_in2_Skel_0078B0, object_in2_Anim_00A5E0);
+    SETUP_FLEX_SKEL(OBJECT_IN2_LIMB_MAX, object_in2_Skel_0078B0, object_in2_Anim_00C03C);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
@@ -1959,9 +2086,10 @@ extern void DrawGorman() {
 }
 
 extern void DrawGoronElder() {
-    f32 scale = 0.007f;
-    f32 yTrans = -3400.0f;
-    f32 flameScale = 14.0f;
+    f32 scale = 0.008f;
+    f32 yTrans = -2600.0f;
+    f32 flameScale = 12.0f;
+    f32 flameOffset = 0.0f;
     SETUP_DRAW(GORON_ELDER_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1972,13 +2100,25 @@ extern void DrawGoronElder() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
+}
+
+// JasonTODO: look into just using z_en_gk's implementation. It's the same.
+s32 EnGk_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == OBJECT_GK_LIMB_10) {
+        Matrix_Translate(CVarGetFloat(CVAR_COSMETIC("Silly.GoronNeckLength"), 0.0f), 0.0f, 0.0f, MTXMODE_APPLY);
+    }
+    return false;
 }
 
 extern void DrawGoronEldersSon() {
     f32 scale = 0.007f;
-    f32 yTrans = -3400.0f;
+    f32 yTrans = -3000.0f;
     f32 flameScale = 14.0f;
+    f32 flameOffset = 400.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_gk_Tex_00F720);
     SETUP_DRAW(OBJECT_GK_LIMB_MAX);
 
@@ -1988,14 +2128,23 @@ extern void DrawGoronEldersSon() {
     SETUP_FLEX_SKEL(OBJECT_GK_LIMB_MAX, object_gk_Skel_0079C0, object_gk_Anim_00787C);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
-    SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
-                                   NULL, Shared_TransformLimbDraw, NULL);
+    SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                                   EnGk_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
-extern void DrawGorons() {
+void EnGo_TransfromLimbDraw(PlayState* play, s32 limbIndex, Actor* thisx) {
+    if (limbIndex == GORON_LIMB_HEAD) {
+        Matrix_Translate(CVarGetFloat(CVAR_COSMETIC("Silly.GoronNeckLength"), 0), 0, 0, MTXMODE_APPLY);
+    }
+}
+
+extern void DrawGoron() {
     f32 scale = 0.01f;
     f32 yTrans = -2000.0f;
     f32 flameScale = 10.0f;
@@ -2008,9 +2157,8 @@ extern void DrawGorons() {
     SETUP_FLEX_SKEL(GORON_LIMB_MAX, gGoronSkel, gGoronStandingIdleAnim);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
-    gDPPipeSync(POLY_OPA_DISP++);
     SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
-                                   NULL, Shared_TransformLimbDraw, NULL);
+                                   NULL, EnGo_TransfromLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
@@ -2077,7 +2225,11 @@ extern void DrawHoneyAndDarling() {
     gDPPipeSync(POLY_OPA_DISP++);
     gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 0, 50, 160, 0));
     gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 255, 255, 255, 0));
+
+    Matrix_Push();
+    Matrix_RotateYS(DEG_TO_BINANG(90.0f), MTXMODE_APPLY);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
@@ -2102,59 +2254,45 @@ extern void DrawKaeporaGaebora() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
-// s32 EnTest3_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
-//     KafeiLimb target = (KafeiLimb)CVarGetInteger(CVAR_COSMETIC("tempKafeiLimbTarget"), 0);
-//     f32 rotX = CVarGetFloat(CVAR_COSMETIC("tempKafeiRotX"), 0.0f);
-//     f32 rotY = CVarGetFloat(CVAR_COSMETIC("tempKafeiRotY"), 0.0f);
-//     f32 rotZ = CVarGetFloat(CVAR_COSMETIC("tempKafeiRotZ"), 0.0f);
-//     f32 transX = CVarGetFloat(CVAR_COSMETIC("tempKafeiTransX"), 0.0f);
-//     f32 transY = CVarGetFloat(CVAR_COSMETIC("tempKafeiTransY"), 0.0f);
-//     f32 transZ = CVarGetFloat(CVAR_COSMETIC("tempKafeiTransZ"), 0.0f);
-
-//     if (limbIndex == target) {
-//         Matrix_RotateZYX(DEG_TO_BINANG(rotX), DEG_TO_BINANG(rotY), DEG_TO_BINANG(rotZ), MTXMODE_APPLY);
-//         Matrix_Translate(transX, transY, transZ, MTXMODE_APPLY);
-//     }
-//     return false;
-// }
-
 extern void DrawKafei() {
-    f32 scale = CVarGetFloat(CVAR_COSMETIC("tempScale"), 0.01f);
-    f32 yTrans = CVarGetFloat(CVAR_COSMETIC("tempY"), -2000.0f);
-    f32 flameScale = CVarGetFloat(CVAR_COSMETIC("tempFlameScale"), 10.0f);
+    f32 scale = 0.01f;
+    f32 yTrans = -3000.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 1000.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gKafeiEyesOpenTex);
     static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gKafeiMouthClosedTex);
     static Vec3s sPlayerSkeletonBaseTransl = { -57, 3377, 0 };
-    // SETUP_DRAW(KAFEI_LIMB_MAX);
+    // Modification to the SETUP_DRAW macro, as Kafei is different from other NPCs.
     static bool initialized = false;
     static SkelAnime skelAnime;
     static SkelAnime skelAnimeUpper;
-    static u8 jointTable[159];
-    static u8 morphTable[159];
-    static u8 jointTableUpper[159];
-    static u8 morphTableUpper[159];
+    static u8 jointTable[PLAYER_LIMB_BUF_SIZE];
+    static u8 morphTable[PLAYER_LIMB_BUF_SIZE];
+    static u8 jointTableUpper[PLAYER_LIMB_BUF_SIZE];
+    static u8 morphTableUpper[PLAYER_LIMB_BUF_SIZE];
     static u32 lastUpdate = 0;
     OPEN_DISPS(gPlayState->state.gfxCtx);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    // SETUP_FLEX_SKEL(KAFEI_LIMB_MAX, gKafeiSkel, gPlayerAnim_link_normal_wait_free);
+    // Modification to the SETUP_FLEX_SKEL macro, as Kafei uses Player skeleton functions.
     if (!initialized) {
         initialized = true;
         SkelAnime_InitPlayer(gPlayState, &skelAnime, (FlexSkeletonHeader*)&gKafeiSkel,
-                             (PlayerAnimationHeader*)&gPlayerAnim_clink_demo_goto_future, 0, jointTable, morphTable,
+                             (PlayerAnimationHeader*)&gPlayerAnim_link_normal_wait_free, 1 | 8, jointTable, morphTable,
                              KAFEI_LIMB_MAX);
         skelAnime.baseTransl = sPlayerSkeletonBaseTransl;
         SkelAnime_InitPlayer(gPlayState, &skelAnimeUpper, (FlexSkeletonHeader*)&gKafeiSkel,
-                             (PlayerAnimationHeader*)&gPlayerAnim_clink_demo_goto_future, 0, jointTableUpper,
+                             (PlayerAnimationHeader*)&gPlayerAnim_link_normal_wait_free, 1 | 8, jointTableUpper,
                              morphTableUpper, KAFEI_LIMB_MAX);
         skelAnimeUpper.baseTransl = sPlayerSkeletonBaseTransl;
     }
-    // if (gPlayState != NULL && lastUpdate != gPlayState->state.frames) {
-    //     lastUpdate = gPlayState->state.frames;
-    //     PlayerAnimation_Update(gPlayState, &skelAnime);
-    // }
+    if (gPlayState != NULL && lastUpdate != gPlayState->state.frames) {
+        lastUpdate = gPlayState->state.frames;
+        // Instead of SkelAnime_Update(), because Kafei.
+        PlayerAnimation_Update(gPlayState, &skelAnime);
+    }
 
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     gSPSegment(POLY_OPA_DISP++, 0x09, mouthTexture);
@@ -2162,7 +2300,10 @@ extern void DrawKafei() {
                           0);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawKamaro() {
@@ -2174,7 +2315,21 @@ extern void DrawKamaro() {
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(YB_LIMB_MAX, gYbSkel, object_yb_Anim_000200);
+    // Unravelled SETUP_FLEX_SKEL to play animation properly.
+    if (!initialized) {
+        initialized = true;
+        SkelAnime_InitFlex(gPlayState, &skelAnime, (FlexSkeletonHeader*)&gYbSkel,
+                           (AnimationHeader*)&object_yb_Anim_000200, (Vec3s*)((uintptr_t)jointTable & ~0xF),
+                           (Vec3s*)((uintptr_t)morphTable & ~0xF), YB_LIMB_MAX);
+        Animation_PlayLoop(&skelAnime, (AnimationHeader*)&object_yb_Anim_000200);
+        PlayerAnimation_Change(gPlayState, &skelAnime, (PlayerAnimationHeader*)&gPlayerAnim_link_normal_wait_free, 1.0f,
+                               1.0f, Animation_GetLastFrame((PlayerAnimationHeader*)&gPlayerAnim_link_normal_wait_free),
+                               ANIMMODE_LOOP, 0.0f);
+    }
+    if (gPlayState != 0 && lastUpdate != gPlayState->state.frames) {
+        lastUpdate = gPlayState->state.frames;
+        PlayerAnimation_Update(gPlayState, &skelAnime);
+    }
 
     Scene_SetRenderModeXlu(gPlayState, 0, 1);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
@@ -2256,6 +2411,8 @@ extern void DrawLotteryShopPerson() {
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
 
+    Matrix_Push();
+    Matrix_RotateYS(DEG_TO_BINANG(180.0f), MTXMODE_APPLY);
     MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, gPlayState->state.gfxCtx);
     gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gLotteryShopCylinderDL);
     gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gLotteryShopBackSignDL);
@@ -2267,6 +2424,28 @@ extern void DrawLotteryShopPerson() {
     gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gLotteryShopTargetArrowAndSignDL);
     gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gLotteryShopScrollingArrowDL);
     gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gLotteryShopMaskDL);
+    Matrix_Pop();
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+}
+
+extern void DrawLulu() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
+    static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gLuluMouthClosedTex);
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gLuluEyeOpenTex);
+    SETUP_DRAW(LULU_LIMB_MAX);
+
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+    SETUP_FLEX_SKEL(LULU_LIMB_MAX, gLuluSkel, gLuluLookDownAnim);
+
+    gSPSegment(POLY_OPA_DISP++, 0x08, mouthTexture);
+    gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
@@ -2281,7 +2460,8 @@ extern void DrawMadameAroma() {
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(MADAME_AROMA_LIMB_MAX, gMadameAromaSkel, object_al_Anim_00DBE0);
+    // JasonTODO: Pick a standing animation
+    SETUP_FLEX_SKEL(MADAME_AROMA_LIMB_MAX, gMadameAromaSkel, object_al_Anim_00CA28);
 
     SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
                                    NULL, Shared_TransformLimbDraw, NULL);
@@ -2310,7 +2490,6 @@ extern void DrawMamamuYan() {
     f32 scale = 0.01f;
     f32 yTrans = -2000.0f;
     f32 flameScale = 10.0f;
-    // static uintptr_t envColor = (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 50, 80, 0, 0);
     SETUP_DRAW(MAMAMU_YAN_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -2355,8 +2534,9 @@ s32 EnDt_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* po
 
 extern void DrawMayorDotour() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3000.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1000.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDotourEyeOpenTex);
     static uintptr_t eyebrowTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDotourEyebrowMidTex);
     SETUP_DRAW(OBJECT_DT_LIMB_MAX);
@@ -2373,7 +2553,10 @@ extern void DrawMayorDotour() {
                           EnDt_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawMikau() {
@@ -2462,9 +2645,10 @@ extern void DrawPamelaAndFather() {
 }
 
 extern void DrawPierre() {
-    f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
-    f32 flameScale = 10.0f;
+    f32 scale = 0.009f;
+    f32 yTrans = -2400.0f;
+    f32 flameScale = 11.0f;
+    f32 flameOffset = 400.0f;
     SETUP_DRAW(OBJECT_KA_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -2475,7 +2659,10 @@ extern void DrawPierre() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 s32 EnLiftNuts_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -2584,10 +2771,21 @@ extern void DrawRosaSisters() {
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(OBJECT_RZ_LIMB_MAX, object_rz_Skel_00D8D8, gRosaSistersStandingAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
 
     AnimatedMat_DrawStepOpa(gPlayState, rosaAnim, 0);
-    gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
+    Matrix_Push();
+    Matrix_Translate(1000.0f, 0, 0, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(90.0f), MTXMODE_APPLY);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    Matrix_Pop();
+
+    AnimatedMat_DrawStepOpa(gPlayState, rosaAnim, 1);
+    Matrix_Push();
+    Matrix_Translate(-1000.0f, 0, 0, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(-90.0f), MTXMODE_APPLY);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
@@ -2621,6 +2819,17 @@ extern void DrawSakon() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
+s32 EnScopenuts_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    switch (limbIndex) {
+        case BUSINESS_SCRUB_LIMB_RIGHT_HAND_HAT:
+        case BUSINESS_SCRUB_LIMB_RIGHT_HAND_BAG:
+        case BUSINESS_SCRUB_LIMB_LEFT_HAND_BAG:
+            *dList = NULL;
+            break;
+    }
+    return false;
+}
+
 extern void DrawScrubSalesman() {
     f32 scale = 0.008f;
     f32 yTrans = -2400.0f;
@@ -2632,9 +2841,8 @@ extern void DrawScrubSalesman() {
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(BUSINESS_SCRUB_LIMB_MAX, gBusinessScrubSkel, gBusinessScrubThinkAnim);
 
-    // JasonTODO: fewer bags
-    SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
-                                   NULL, Shared_TransformLimbDraw, NULL);
+    SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                                   EnScopenuts_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
@@ -2677,48 +2885,174 @@ extern void DrawShootingGalleryGuy() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
+void DrawShopkeeperBomb() {
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBombShopkeeperEyeTex);
+    SETUP_DRAW(BOMB_SHOPKEEPER_LIMB_MAX);
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(BOMB_SHOPKEEPER_LIMB_MAX, gBombShopkeeperSkel, gBombShopkeeperSwayAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+s32 EnSob1_GoronShopkeeper_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
+                                            Actor* thisx) {
+    if (limbIndex == GORON_LIMB_HEAD) {
+        Matrix_Translate(CVarGetFloat(CVAR_COSMETIC("Silly.GoronNeckLength"), 0.0f), 0.0f, 0.0f, MTXMODE_APPLY);
+    }
+    return false;
+}
+
+void DrawShopkeeperGoron() {
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gGoronEyeOpenTex);
+    SETUP_DRAW(GORON_LIMB_MAX);
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(GORON_LIMB_MAX, gGoronSkel, gGoronShopkeeperAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnSob1_GoronShopkeeper_OverrideLimbDraw, NULL, NULL);
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+Gfx* EnSob1_EndDList(GraphicsContext* gfxCtx) {
+    Gfx* gfxHead = (Gfx*)GRAPH_ALLOC(gfxCtx, sizeof(Gfx));
+    Gfx* gfx = gfxHead;
+
+    gSPEndDisplayList(gfx++);
+
+    return gfxHead;
+}
+
+void DrawShopkeeperZora() {
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gZoraEyeOpenTex);
+    SETUP_DRAW(ZORA_LIMB_MAX);
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(ZORA_LIMB_MAX, gZoraSkel, gZoraShopkeeperAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x0C, (uintptr_t)EnSob1_EndDList(gPlayState->state.gfxCtx));
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
 extern void DrawShopkeepers() {
     f32 scale = 0.01f;
     f32 yTrans = -2000.0f;
+    f32 flameScale = 15.0f;
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+
+    Matrix_Push();
+    Matrix_Translate(0, 0, 1000.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(0, MTXMODE_APPLY);
+    DrawShopkeeperBomb();
+    Matrix_Pop();
+    Matrix_Push();
+    Matrix_Translate(866.0f, 0, -500.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(120.0f), MTXMODE_APPLY);
+    DrawShopkeeperGoron();
+    Matrix_Pop();
+    Matrix_Push();
+    Matrix_Translate(-866.0f, 0, -500.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(-120.0f), MTXMODE_APPLY);
+    DrawShopkeeperZora();
+    Matrix_Pop();
+
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+}
+
+extern void DrawSoldier() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
     f32 flameScale = 10.0f;
-    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBombShopkeeperEyeTex);
-    SETUP_DRAW(BOMB_SHOPKEEPER_LIMB_MAX);
+    f32 flameOffset = 0.0f;
+    SETUP_DRAW(OBJECT_BAI_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(BOMB_SHOPKEEPER_LIMB_MAX, gBombShopkeeperSkel, gBombShopkeeperSwayAnim);
+    SETUP_FLEX_SKEL(OBJECT_BAI_LIMB_MAX, object_bai_Skel_007908, object_bai_Anim_0011C0);
 
-    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
-extern void DrawSpiderHouseMan() {
-    f32 scale = 0.015f;
-    f32 yTrans = -600.0f;
-    f32 flameScale = 6.0f;
+void DrawSpiderHouseCursedMan() {
     static uintptr_t eyeTexture = (uintptr_t)object_ssh_Tex_001970;
     SETUP_DRAW(OBJECT_SSH_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
-    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_SKEL(OBJECT_SSH_LIMB_MAX, object_ssh_Skel_006470, object_ssh_Anim_001494);
-
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_K0(eyeTexture));
     SkelAnime_DrawOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == STH_LIMB_HEAD) {
+        *dList = (Gfx*)gEnSthHeadDL;
+    }
+    return false;
+}
+
+void DrawSpiderHouseOceanMan() {
+    SETUP_DRAW(STH_LIMB_MAX);
+
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(STH_LIMB_MAX, gSthSkel, gEnSthWaitAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 0, 180, 110, 255));
+    gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 90, 100, 130, 255));
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnSth_OverrideLimbDraw, NULL, NULL);
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+extern void DrawSpiderHouseMan() {
+    // JasonTODO: calibrate this
+    // f32 scale = 0.025f;
+    // f32 yTrans = 0.0f;
+    // f32 flameScale = 4.0f;
+    // f32 flameOffset = -800.0f;
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 1000.0f;
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+
+    // Cursed Man's really small. We need to correct for that individually.
+    Matrix_Push();
+    f32 cursedScale = CVarGetFloat(CVAR_COSMETIC("tempScale"), 1.0f);
+    f32 cursedYTrans = CVarGetFloat(CVAR_COSMETIC("tempY"), 0.0f);
+    Matrix_Scale(cursedScale, cursedScale, cursedScale, MTXMODE_APPLY);
+    Matrix_Translate(1000.0f, cursedYTrans, 0, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(90.0f), MTXMODE_APPLY);
+    DrawSpiderHouseCursedMan();
+    Matrix_Pop();
+    // Ocean Spider House Man
+    Matrix_Push();
+    Matrix_Translate(-1000.0f, 0, 0, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(-90.0f), MTXMODE_APPLY);
+    DrawSpiderHouseOceanMan();
+    Matrix_Pop();
+
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawSpiritHouseOwner() {
     f32 scale = 0.007f;
-    f32 yTrans = -3000.0f;
-    f32 flameScale = 15.0f;
+    f32 yTrans = -4000.0f;
+    f32 flameScale = 14.0f;
+    f32 flameOffset = 1000.0f;
     SETUP_DRAW(OBJECT_PS_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -2731,8 +3065,10 @@ extern void DrawSpiritHouseOwner() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    // JasonTODO: shift fire independently of npc. She sits too high
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawSwordsman() {
@@ -2771,10 +3107,18 @@ extern void DrawTalkingGibdo() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
+s32 EnBal_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == TINGLE_LIMB_BALLOON_ROOT || limbIndex == TINGLE_LIMB_BALLOON) {
+        *dList = NULL;
+    }
+    return false;
+}
+
 extern void DrawTingle() {
-    f32 scale = 0.025f;
+    f32 scale = 0.02f;
     f32 yTrans = -1000.0f;
-    f32 flameScale = 4.0f;
+    f32 flameScale = 5.0f;
+    f32 flameOffset = 0.0f;
     static uintptr_t eyeTexture = (uintptr_t)gTingleEyeOpenTex;
     SETUP_DRAW(TINGLE_LIMB_MAX);
 
@@ -2784,11 +3128,14 @@ extern void DrawTingle() {
     SETUP_FLEX_SKEL(TINGLE_LIMB_MAX, gTingleSkel, gTingleIdleAnim);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_K0(eyeTexture));
-    // JasonTODO: don't render his balloon
-    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnBal_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Pop();
 }
 
 extern void DrawToiletHand() {
@@ -2854,23 +3201,74 @@ extern void DrawTouristGuide() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
-extern void DrawTownspeople() {
-    f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
-    f32 flameScale = 10.0f;
+void DrawTownspeopleReceptionist() {
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_bg_Tex_00F8F0);
     SETUP_DRAW(OBJECT_BG_2_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
-    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(OBJECT_BG_2_LIMB_MAX, object_bg_Skel_011B60, object_bg_Anim_009890);
-
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+void DrawTownspeopleJuggler() {
+    static uintptr_t unkTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_boj_Tex_0062B0);
+    SETUP_DRAW(OBJECT_BOJ_LIMB_MAX);
+
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(OBJECT_BOJ_LIMB_MAX, object_boj_Skel_00C240, object_boj_Anim_002734);
+    gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 200, 0, 80, 0));
+    gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 255, 255, 255, 0));
+    gSPSegment(POLY_OPA_DISP++, 0x0A, unkTexture);
+    gDPPipeSync(POLY_OPA_DISP++);
+    SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
+                                   NULL, Shared_TransformLimbDraw, NULL);
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+void DrawTownspeopleTreeMan() {
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gAniOpenEyeTex);
+    SETUP_DRAW(ANI_LIMB_MAX);
+
+    Matrix_Translate(0, 0, -1000.0f, MTXMODE_APPLY);
+    Gfx_SetupDL37_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(ANI_LIMB_MAX, gAniSkel, gAniStandingNormalAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+extern void DrawTownspeople() {
+    // JasonTODO: calibrate this
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+
+    Matrix_Push();
+    Matrix_Translate(0, 0, 1000.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(0, MTXMODE_APPLY);
+    DrawTownspeopleReceptionist();
+    Matrix_Pop();
+
+    Matrix_Push();
+    Matrix_Translate(866.0f, 0, -500.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(120.0f), MTXMODE_APPLY);
+    DrawTownspeopleJuggler();
+    Matrix_Pop();
+
+    Matrix_Push();
+    Matrix_Translate(-866.0f, 0, -500.0f, MTXMODE_APPLY);
+    Matrix_RotateYS(DEG_TO_BINANG(-120.0f), MTXMODE_APPLY);
+    DrawTownspeopleTreeMan();
+    Matrix_Pop();
+
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
@@ -2894,21 +3292,31 @@ extern void DrawTreasureChestShopGirl() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
-extern void DrawZoras() {
+Gfx* func_80B99580(GraphicsContext* gfxCtx) {
+    Gfx* gfxHead = (Gfx*)GRAPH_ALLOC(gfxCtx, sizeof(Gfx));
+    Gfx* gfx = gfxHead;
+
+    gSPEndDisplayList(gfx++);
+
+    return gfxHead;
+}
+
+extern void DrawZora() {
+    // JasonTODO: calibrate this
     f32 scale = 0.01f;
     f32 yTrans = -2000.0f;
     f32 flameScale = 10.0f;
-    static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gLuluMouthClosedTex);
-    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gLuluEyeOpenTex);
-    SETUP_DRAW(LULU_LIMB_MAX);
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gZoraEyeOpenTex);
+    static uintptr_t segmentDL = (uintptr_t)func_80B99580(gPlayState->state.gfxCtx);
+    SETUP_DRAW(ZORA_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(LULU_LIMB_MAX, gLuluSkel, gLuluLookDownAnim);
+    SETUP_FLEX_SKEL(ZORA_LIMB_MAX, gZoraSkel, gZoraIdleAnim);
 
-    gSPSegment(POLY_OPA_DISP++, 0x08, mouthTexture);
-    gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    gSPSegment(POLY_OPA_DISP++, 0x0C, segmentDL);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);

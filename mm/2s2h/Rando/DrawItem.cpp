@@ -495,7 +495,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_BOMB_SHOP_LADY,           DrawBombShopLady },
     { RI_SOUL_NPC_BOMBERS,                  DrawBombers },
     { RI_SOUL_NPC_BUTTERFLIES,              DrawButterflies },
-    { RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS,  DrawCarpenterAndSoldier },
+    { RI_SOUL_NPC_CARPENTERS,               DrawCarpenter },
     { RI_SOUL_NPC_COWS,                     DrawCow },
     { RI_SOUL_NPC_CREMIA,                   DrawCremia },
     { RI_SOUL_NPC_CUCCOS,                   DrawCucco },
@@ -507,6 +507,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_DEKU_PRINCESS,            DrawDekuPrincess },
     { RI_SOUL_NPC_DEKUS,                    DrawDekus },
     { RI_SOUL_NPC_DOGS,                     DrawDog },
+    { RI_SOUL_NPC_EVAN,                     DrawEvan },
     { RI_SOUL_NPC_FISHERMAN,                DrawFisherman },
     { RI_SOUL_NPC_FLAT_SHARP,               DrawFlat },
     { RI_SOUL_NPC_FROGS,                    DrawFrog },
@@ -515,7 +516,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_GORMAN,                   DrawGorman },
     { RI_SOUL_NPC_GORON_ELDER,              DrawGoronElder },
     { RI_SOUL_NPC_GORON_ELDERS_SON,         DrawGoronEldersSon },
-    { RI_SOUL_NPC_GORONS,                   DrawGorons },
+    { RI_SOUL_NPC_GORONS,                   DrawGoron },
     { RI_SOUL_NPC_GROG,                     DrawGrog },
     { RI_SOUL_NPC_GURU_GURU,                DrawGuruGuru },
     { RI_SOUL_NPC_HONEY_AND_DARLING,        DrawHoneyAndDarling },
@@ -526,6 +527,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_KOTAKE,                   DrawKotake },
     { RI_SOUL_NPC_KOUME,                    DrawKoume },
     { RI_SOUL_NPC_LOTTERY_SHOP_PERSON,      DrawLotteryShopPerson },
+    { RI_SOUL_NPC_LULU,                     DrawLulu },
     { RI_SOUL_NPC_MADAME_AROMA,             DrawMadameAroma },
     { RI_SOUL_NPC_MAMAMU_YAN,               DrawMamamuYan },
     { RI_SOUL_NPC_MARINE_RESEARCHER,        DrawMarineResearcher },
@@ -545,6 +547,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_SHIRO,                    DrawShiro },
     { RI_SOUL_NPC_SHOOTING_GALLERY_GUYS,    DrawShootingGalleryGuy },
     { RI_SOUL_NPC_SHOPKEEPERS,              DrawShopkeepers },
+    { RI_SOUL_NPC_SOLDIERS,                 DrawSoldier },
     { RI_SOUL_NPC_SPIDER_HOUSE_MEN,         DrawSpiderHouseMan },
     { RI_SOUL_NPC_SPIRIT_HOUSE_OWNER,       DrawSpiritHouseOwner },
     { RI_SOUL_NPC_SWORDSMAN,                DrawSwordsman },
@@ -555,7 +558,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_TOURIST_GUIDE,            DrawTouristGuide },
     { RI_SOUL_NPC_TOWNSPEOPLE,              DrawTownspeople },
     { RI_SOUL_NPC_TREASURE_CHEST_SHOP_GIRL, DrawTreasureChestShopGirl },
-    { RI_SOUL_NPC_ZORAS,                    DrawZoras },
+    { RI_SOUL_NPC_ZORAS,                    DrawZora },
 };
 // clang-format on
 
@@ -770,7 +773,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
         case RI_SOUL_NPC_BOMBERS:
         case RI_SOUL_NPC_BUTTERFLIES:
-        case RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS:
+        case RI_SOUL_NPC_CARPENTERS:
         case RI_SOUL_NPC_COWS:
         case RI_SOUL_NPC_CREMIA:
         case RI_SOUL_NPC_CUCCOS:
@@ -782,6 +785,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_DEKU_PRINCESS:
         case RI_SOUL_NPC_DEKUS:
         case RI_SOUL_NPC_DOGS:
+        case RI_SOUL_NPC_EVAN:
         case RI_SOUL_NPC_FISHERMAN:
         case RI_SOUL_NPC_FLAT_SHARP:
         case RI_SOUL_NPC_FROGS:
@@ -801,6 +805,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_KOTAKE:
         case RI_SOUL_NPC_KOUME:
         case RI_SOUL_NPC_LOTTERY_SHOP_PERSON:
+        case RI_SOUL_NPC_LULU:
         case RI_SOUL_NPC_MADAME_AROMA:
         case RI_SOUL_NPC_MAMAMU_YAN:
         case RI_SOUL_NPC_MARINE_RESEARCHER:
@@ -820,6 +825,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_SHIRO:
         case RI_SOUL_NPC_SHOOTING_GALLERY_GUYS:
         case RI_SOUL_NPC_SHOPKEEPERS:
+        case RI_SOUL_NPC_SOLDIERS:
         case RI_SOUL_NPC_SPIDER_HOUSE_MEN:
         case RI_SOUL_NPC_SPIRIT_HOUSE_OWNER:
         case RI_SOUL_NPC_SWORDSMAN:

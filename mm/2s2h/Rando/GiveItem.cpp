@@ -377,7 +377,7 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
         case RI_SOUL_NPC_BOMBERS:
         case RI_SOUL_NPC_BUTTERFLIES:
-        case RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS:
+        case RI_SOUL_NPC_CARPENTERS:
         case RI_SOUL_NPC_COWS:
         case RI_SOUL_NPC_CREMIA:
         case RI_SOUL_NPC_CUCCOS:
@@ -389,6 +389,7 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_DEKU_PRINCESS:
         case RI_SOUL_NPC_DEKUS:
         case RI_SOUL_NPC_DOGS:
+        case RI_SOUL_NPC_EVAN:
         case RI_SOUL_NPC_FISHERMAN:
         case RI_SOUL_NPC_FLAT_SHARP:
         case RI_SOUL_NPC_FROGS:
@@ -408,6 +409,7 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_KOTAKE:
         case RI_SOUL_NPC_KOUME:
         case RI_SOUL_NPC_LOTTERY_SHOP_PERSON:
+        case RI_SOUL_NPC_LULU:
         case RI_SOUL_NPC_MADAME_AROMA:
         case RI_SOUL_NPC_MAMAMU_YAN:
         case RI_SOUL_NPC_MARINE_RESEARCHER:
@@ -427,6 +429,7 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_SHIRO:
         case RI_SOUL_NPC_SHOOTING_GALLERY_GUYS:
         case RI_SOUL_NPC_SHOPKEEPERS:
+        case RI_SOUL_NPC_SOLDIERS:
         case RI_SOUL_NPC_SPIDER_HOUSE_MEN:
         case RI_SOUL_NPC_SPIRIT_HOUSE_OWNER:
         case RI_SOUL_NPC_SWORDSMAN:

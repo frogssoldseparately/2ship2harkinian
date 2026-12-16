@@ -30,12 +30,9 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_BOMJIMA,      RI_SOUL_NPC_BOMBERS },
     { ACTOR_EN_BOMJIMB,      RI_SOUL_NPC_BOMBERS },
     { ACTOR_EN_BUTTE,        RI_SOUL_NPC_BUTTERFLIES },
-    { ACTOR_EN_DAIKU,        RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS },
-    { ACTOR_EN_DAIKU2,       RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS },
-    { ACTOR_EN_MUTO,         RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS },
-    { ACTOR_EN_STOP_HEISHI,  RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS },
-    { ACTOR_EN_HEISHI,       RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS },
-    { ACTOR_EN_BAISEN,       RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS },
+    { ACTOR_EN_DAIKU,        RI_SOUL_NPC_CARPENTERS },
+    { ACTOR_EN_DAIKU2,       RI_SOUL_NPC_CARPENTERS },
+    { ACTOR_EN_MUTO,         RI_SOUL_NPC_CARPENTERS },
     { ACTOR_EN_COW,          RI_SOUL_NPC_COWS },
     { ACTOR_EN_MA_YTO,       RI_SOUL_NPC_CREMIA },
     { ACTOR_EN_NIW,          RI_SOUL_NPC_CUCCOS },
@@ -53,6 +50,7 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_GUARD_NUTS,   RI_SOUL_NPC_DEKUS },
     { ACTOR_EN_RACEDOG,      RI_SOUL_NPC_DOGS },
     { ACTOR_EN_DG,           RI_SOUL_NPC_DOGS },
+    { ACTOR_EN_ZOS,          RI_SOUL_NPC_EVAN },
     { ACTOR_EN_TSN,          RI_SOUL_NPC_FISHERMAN },
     { ACTOR_EN_PO_COMPOSER,  RI_SOUL_NPC_FLAT_SHARP },
     { ACTOR_EN_MINIFROG,     RI_SOUL_NPC_FROGS },
@@ -79,6 +77,7 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_DNH,          RI_SOUL_NPC_KOUME },
     { ACTOR_EN_TRU,          RI_SOUL_NPC_KOUME },
     { ACTOR_EN_KUJIYA,       RI_SOUL_NPC_LOTTERY_SHOP_PERSON },
+    { ACTOR_EN_ZOV,          RI_SOUL_NPC_LULU },
     { ACTOR_EN_AL,           RI_SOUL_NPC_MADAME_AROMA },
     { ACTOR_EN_AOB_01,       RI_SOUL_NPC_MAMAMU_YAN },
     { ACTOR_EN_MK,           RI_SOUL_NPC_MARINE_RESEARCHER },
@@ -103,6 +102,9 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_STONE_HEISHI, RI_SOUL_NPC_SHIRO },
     { ACTOR_EN_SYATEKI_MAN,  RI_SOUL_NPC_SHOOTING_GALLERY_GUYS },
     { ACTOR_EN_SOB1,         RI_SOUL_NPC_SHOPKEEPERS },
+    { ACTOR_EN_STOP_HEISHI,  RI_SOUL_NPC_SOLDIERS },
+    { ACTOR_EN_HEISHI,       RI_SOUL_NPC_SOLDIERS },
+    { ACTOR_EN_BAISEN,       RI_SOUL_NPC_SOLDIERS },
     { ACTOR_EN_SSH,          RI_SOUL_NPC_SPIDER_HOUSE_MEN },
     { ACTOR_EN_STH,          RI_SOUL_NPC_SPIDER_HOUSE_MEN },
     { ACTOR_EN_GB2,          RI_SOUL_NPC_SPIRIT_HOUSE_OWNER },
@@ -117,11 +119,9 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_JA,           RI_SOUL_NPC_TOWNSPEOPLE },
     { ACTOR_EN_RECEPGIRL,    RI_SOUL_NPC_TOWNSPEOPLE },
     { ACTOR_EN_TAKARAYA,     RI_SOUL_NPC_TREASURE_CHEST_SHOP_GIRL },
-    { ACTOR_EN_ZOV,          RI_SOUL_NPC_ZORAS },
     { ACTOR_EN_ZOT,          RI_SOUL_NPC_ZORAS },
     { ACTOR_EN_ZOB,          RI_SOUL_NPC_ZORAS },
     { ACTOR_EN_ZOD,          RI_SOUL_NPC_ZORAS },
-    { ACTOR_EN_ZOS,          RI_SOUL_NPC_ZORAS },
     { ACTOR_EFF_ZORABAND,    RI_SOUL_NPC_ZORAS },
 };
 // clang-format on
@@ -208,12 +208,12 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
         }
     });
 
-    COND_ID_HOOK(
-        OnActorEntryHalfDaysBits, ACTOR_OBJ_HUGEBOMBIWA, shouldRegister, [](ActorEntry* entry, s32* halfDayBits) {
-            if (gPlayState->sceneId == SCENE_ROMANYMAE && IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS_AND_SOLDIERS)) {
-                *halfDayBits = HALFDAYBIT_ALL;
-            }
-        });
+    COND_ID_HOOK(OnActorEntryHalfDaysBits, ACTOR_OBJ_HUGEBOMBIWA, shouldRegister,
+                 [](ActorEntry* entry, s32* halfDayBits) {
+                     if (gPlayState->sceneId == SCENE_ROMANYMAE && IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS)) {
+                         *halfDayBits = HALFDAYBIT_ALL;
+                     }
+                 });
 
     COND_HOOK(ShouldActorDraw, shouldRegister, [](Actor* actor, bool* should) {
         RandoItemId randoItemId = GetNpcSoulItem((ActorId)actor->id);
@@ -326,7 +326,7 @@ void RegisterAltSkipMilkCutscenes() {
             gSaveContext.save.entrance = ENTRANCE(TERMINA_FIELD, 13);
             SET_WEEKEVENTREG(WEEKEVENTREG_59_02);
             SET_WEEKEVENTREG(WEEKEVENTREG_14_01);
-            // TODO: set the proper amount of elapsed time
+            // JasonTODO: set the proper amount of elapsed time
             gSaveContext.save.time += CLOCK_TIME(1, 0) + 2 + 0x50a;
         }
     });
