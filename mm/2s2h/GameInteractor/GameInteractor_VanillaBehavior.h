@@ -1281,14 +1281,6 @@ typedef enum {
     // true
     // ```
     // #### `args`
-    // - `*EnDoor`
-    VB_DOOR_IS_LOCKED,
-
-    // #### `result`
-    // ```c
-    // true
-    // ```
-    // #### `args`
     // - `*f32`
     // TODO: Convert to event
     VB_HOOKSHOT_SET_SPEED,
@@ -2158,6 +2150,14 @@ typedef enum {
     // #### `args`
     // - `*s16` (cutscene ID)
     VB_QUEUE_CUTSCENE,
+
+    // #### `result`
+    // ```C
+    // Player_GetMask(play) == PLAYER_MASK_COUPLE
+    // ```
+    // #### `args`
+    // - None
+    VB_REACT_TO_COUPLES_MASK,
 
     // #### `result`
     // ```c
