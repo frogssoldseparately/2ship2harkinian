@@ -36,7 +36,8 @@ extern "C" {
     });
 
 // clang-format off
-// This is a mapping of actors that should never initialize or update without their respective souls. Multiple actor ID's map to the same soul item as they are functionally the same character in-game.
+// This is a mapping of actors that should never initialize or update without their respective souls. Multiple actor
+// ID's map to the same soul item as they are functionally the same character in-game.
 std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     // Anju
     { ACTOR_EN_AN,           RI_SOUL_NPC_ANJU },
