@@ -1591,6 +1591,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // CHECK_WEEKEVENTREG(WEEKEVENTREG_DEFENDED_AGAINST_ALIENS)
+    // ```
+    // #### `args`
+    // - None
+    VB_MOVE_GORMAN_GATES,
+
+    // #### `result`
+    // ```c
     // CHECK_BTN_ALL(controller->press.button, BTN_A) || ...
     // ```
     // #### `args`

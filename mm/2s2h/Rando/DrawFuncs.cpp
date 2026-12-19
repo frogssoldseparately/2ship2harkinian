@@ -3307,7 +3307,6 @@ extern void DrawZora() {
     f32 yTrans = -2000.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gZoraEyeOpenTex);
-    static uintptr_t segmentDL = (uintptr_t)func_80B99580(gPlayState->state.gfxCtx);
     SETUP_DRAW(ZORA_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -3316,7 +3315,7 @@ extern void DrawZora() {
     SETUP_FLEX_SKEL(ZORA_LIMB_MAX, gZoraSkel, gZoraIdleAnim);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
-    gSPSegment(POLY_OPA_DISP++, 0x0C, segmentDL);
+    gSPSegment(POLY_OPA_DISP++, 0x0C, (uintptr_t)func_80B99580(gPlayState->state.gfxCtx));
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);

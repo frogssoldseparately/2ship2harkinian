@@ -3,6 +3,7 @@
 #include <libultraship/bridge/consolevariablebridge.h>
 #include "2s2h/CustomMessage/CustomMessage.h"
 #include "2s2h/ShipInit.hpp"
+#include "2s2h/ObjectExtension/ActorListIndex.h"
 
 extern "C" {
 #include "variables.h"
@@ -70,9 +71,8 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     // Cuccos and Chicks
     { ACTOR_EN_NIW,          RI_SOUL_NPC_CUCCOS },
     { ACTOR_EN_NWC,          RI_SOUL_NPC_CUCCOS },
-    // Curiosity Shop Man and Trading Post Shop
+    // Curiosity Shop Man
     { ACTOR_EN_FSN,          RI_SOUL_NPC_CURIOSITY_SHOP_MAN },
-    { ACTOR_EN_OSSAN,        RI_SOUL_NPC_CURIOSITY_SHOP_MAN },
     // Dampe
     { ACTOR_EN_TK,           RI_SOUL_NPC_DAMPE },
     // Darmani's Ghost
@@ -181,7 +181,7 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_STONE_HEISHI, RI_SOUL_NPC_SHIRO },
     // Shooting Gallery Guy - Town and Swamp
     { ACTOR_EN_SYATEKI_MAN,  RI_SOUL_NPC_SHOOTING_GALLERY_GUYS },
-    // Shopkeepers - Bomb, Goron, and Zora
+    // Shopkeepers - Trading Post, Bomb, Goron, and Zora
     { ACTOR_EN_SOB1,         RI_SOUL_NPC_SHOPKEEPERS },
     // Soldiers
     { ACTOR_EN_STOP_HEISHI,  RI_SOUL_NPC_SOLDIERS },
@@ -241,7 +241,7 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
                        IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
             } else if (sceneId == SCENE_ALLEY) {
                 // Prevent Kafei from receiving a letter?
-                return IsNpcSoulMissing(RI_SOUL_NPC_POSTMAN) && CURRENT_DAY == 2 && CURRENT_TIME > CLOCK_TIME(15, 00);
+                return IsNpcSoulMissing(RI_SOUL_NPC_POSTMAN) && CURRENT_DAY == 2 && CURRENT_TIME > CLOCK_TIME(15, 0);
             }
             break;
         case RI_SOUL_NPC_SAKON:
@@ -260,9 +260,15 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
             }
             break;
         case RI_SOUL_NPC_POSTMAN:
+            // JasonTODO: maybe postman should still try to deliver if the recipient doesn't exist?
             if (sceneId == SCENE_YADOYA) {
                 // Prevent Postman from delivering Kafei's letter?
                 return IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) || IsNpcSoulMissing(RI_SOUL_NPC_ANJU);
+            }
+        case RI_SOUL_NPC_SHOPKEEPERS:
+            if (sceneId == SCENE_8ITEMSHOP && CURRENT_TIME < CLOCK_TIME(21, 0)) {
+                // Prevent Curiosity Shop Man from running daytime Trading Post?
+                return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
             }
     }
 
@@ -278,7 +284,7 @@ RandoItemId GetNpcSoulItem(ActorId actorId) {
 }
 
 bool ShouldPreventNpcUpdate(Actor* actor, RandoItemId randoItemId) {
-    return randoItemId != RI_UNKNOWN || IsNpcSoulMissing(randoItemId) || IsSpecialCaseActor(actor, randoItemId);
+    return randoItemId != RI_UNKNOWN && (IsNpcSoulMissing(randoItemId) || IsSpecialCaseActor(actor, randoItemId));
 }
 
 bool ShouldPreventEnInvadepohInit(Actor* actor) {
@@ -298,7 +304,30 @@ bool ShouldPreventEnInvadepohInit(Actor* actor) {
     return false;
 }
 
+bool ShouldPreventShopkeepersInit(Actor* actor) {
+    s16 sceneId = gPlayState->sceneId;
+    if (sceneId == SCENE_8ITEMSHOP && CURRENT_TIME < CLOCK_TIME(21, 0)) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
+    }
+    return IsNpcSoulMissing(RI_SOUL_NPC_SHOPKEEPERS);
+}
+
+bool ShouldPreventDekuFlowerInit(Actor* actor) {
+    s16 sceneId = gPlayState->sceneId;
+    s16 actorListIndex = GetActorListIndex(actor);
+    if (sceneId == SCENE_CLOCKTOWER ||
+        (sceneId == SCENE_20SICHITAI || sceneId == SCENE_20SICHITAI2) && actorListIndex == 5 ||
+        sceneId == SCENE_11GORONNOSATO || sceneId == SCENE_11GORONNOSATO2 || sceneId == SCENE_BANDROOM ||
+        sceneId == SCENE_IKANA && actorListIndex == 2) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_SCRUB_SALESMEN);
+    } else if (sceneId == SCENE_DEKUTES && (actorListIndex == 0 || actorListIndex == 1)) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_PLAYGROUND_SCRUB);
+    }
+    return false;
+}
+
 void Rando::ActorBehavior::InitNpcSoulsBehavior() {
+    // JasonTODO: Individual actor stuff needs to be moved to the appropriate files
     bool shouldRegister = IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS];
 
     // Handle actor update suppression
@@ -333,7 +362,28 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     // Prevent Alien types that take on the appearance of NPC's if the respective soul isn't owned.
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_INVADEPOH, ShouldPreventEnInvadepohInit(actor));
 
+    // JasonTODO: split shopkeepers up into their own souls
+    // Shopkeepers are special.
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_OSSAN, ShouldPreventShopkeepersInit(actor));
+
+    // Bombers Balloon
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_BOMBAL, IsNpcSoulMissing(RI_SOUL_NPC_BOMBERS));
+
+    // Large Scrub Flowers
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_OBJ_ETCETERA, ShouldPreventDekuFlowerInit(actor));
+
+    // JasonTODO: prevent Romani's/Cremia's dialogues in Barn/House when souls aren't owned
+    // JasonTODO: handle Madame Aroma/Gorman/Toto conversation in Mayor's Residence
+
     // Miscellaneous changes to accompany the presence/absense of various NPC's.
+
+    // Flat's Tomb relies on having the Flat and Sharp soul. The tomb is made targetable by an action function, so
+    // supressing updates is all that's needed here.
+    COND_ID_HOOK(ShouldActorUpdate, ACTOR_BG_HAKA_TOMB, shouldRegister, [](Actor* actor, bool* should) {
+        if (IsNpcSoulMissing(RI_SOUL_NPC_FLAT_SHARP)) {
+            *should = false;
+        }
+    });
 
     // Some doors should be manually locked if certain NPC souls are not owned. Adopting Dampe's door schedule keeps it
     // perpetually locked.
@@ -343,8 +393,10 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
         if (sceneId == SCENE_33ZORACITY) {
             if (DOOR_GET_TRANSITION_ID(actor) < 4 && IsNpcSoulMissing(RI_SOUL_NPC_ZORAS)) {
+                // << JasonTODO: this might be unnecessary
                 actor->params &= ~0x3FF;
                 actor->params |= (ENDOOR_TYPE_SCHEDULE << 7) | ENDOOR_SCH_TYPE_DAMPES_HOUSE;
+                // >>
                 enDoor->doorType = ENDOOR_TYPE_SCHEDULE;
                 enDoor->typeVar.schType = ENDOOR_SCH_TYPE_DAMPES_HOUSE;
             }
@@ -353,8 +405,10 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
                 CURRENT_DAY == 3 &&
                     (IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN) || IsNpcSoulMissing(RI_SOUL_NPC_SAKON) ||
                      IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY))) {
+                // << JasonTODO: this might be unnecessary
                 actor->params &= ~0x7F;
                 actor->params |= ENDOOR_SCH_TYPE_DAMPES_HOUSE;
+                // >>
                 enDoor->typeVar.schType = ENDOOR_SCH_TYPE_DAMPES_HOUSE;
             }
         }
@@ -369,9 +423,12 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
         if (sceneId == SCENE_33ZORACITY) {
             if (DOOR_GET_TRANSITION_ID(actor) < 4 && doorType == ENDOOR_TYPE_SCHEDULE &&
                 !IsNpcSoulMissing(RI_SOUL_NPC_ZORAS)) {
+                // << JasonTODO: this might be unnecessary
                 actor->params &= ~0x3FF;
-                actor->params |= (ENDOOR_TYPE_WHOLE_DAY << 7);
+                actor->params |= (ENDOOR_TYPE_WHOLE_DAY << 7) | 0x7F;
+                // >>
                 enDoor->doorType = ENDOOR_TYPE_WHOLE_DAY;
+                enDoor->typeVar.halfDayCheck = 0x7f;
             }
         } else if (sceneId == SCENE_ALLEY) {
             EnDoorScheduleType scheduleType = (EnDoorScheduleType)ENDOOR_GET_TYPE_VAR(actor);
@@ -379,8 +436,10 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
                 (CURRENT_DAY == 2 && !IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) && !IsNpcSoulMissing(RI_SOUL_NPC_POSTMAN) ||
                  CURRENT_DAY == 3 && !IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN) &&
                      !IsNpcSoulMissing(RI_SOUL_NPC_SAKON) && !IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY))) {
+                // << JasonTODO: this might be unnecessary
                 actor->params &= ~0x7F;
                 actor->params |= ENDOOR_SCH_TYPE_LAUNDRY_POOL;
+                // >>
                 enDoor->typeVar.schType = ENDOOR_SCH_TYPE_LAUNDRY_POOL;
             }
         }
@@ -430,6 +489,7 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
     COND_VB_SHOULD(VB_SET_WINDFISH_FLAGS, shouldRegister, { *should = !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN); });
 
+    // Some flags need to be set. If you go to milk road after, it pulls you into the cutscene
     COND_VB_SHOULD(VB_FULL_CREMIA_ESCORT, shouldRegister, {
         ObjUm* objUm = va_arg(args, ObjUm*);
         if (IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
@@ -455,8 +515,21 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
     COND_VB_SHOULD(VB_GIVE_ESCORT_REWARD, shouldRegister, { *should = !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS); });
 
+    COND_ID_HOOK(OnSceneInit, SCENE_00KEIKOKU, shouldRegister, [](s8 sceneId, s8 spawnNum) {
+        if (spawnNum == 13 && IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
+            CustomMessage::StartTextbox("You had an uneventful ride back to town.", { .textboxType = 2 });
+        }
+    });
+
     COND_VB_SHOULD(VB_REACT_TO_COUPLES_MASK, shouldRegister, {
         if (IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS) || IsNpcSoulMissing(RI_SOUL_NPC_SOLDIERS)) {
+            *should = false;
+        }
+    });
+
+    // Prevent Gorman Bros' gates from moving after warding off the aliens.
+    COND_VB_SHOULD(VB_MOVE_GORMAN_GATES, shouldRegister, {
+        if (IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
             *should = false;
         }
     });

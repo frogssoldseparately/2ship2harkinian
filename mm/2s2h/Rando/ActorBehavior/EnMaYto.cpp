@@ -30,7 +30,10 @@ void Rando::ActorBehavior::InitEnMaYtoBehavior() {
                 Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_RECEIVED_ROMANIS_MASK);
                 Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_ESCORTED_CREMIA);
             }
+            // JasonTODO: this might need additional flags. Something seems weird with Milk Road
             SET_WEEKEVENTREG(WEEKEVENTREG_14_01);
+            // Keep the milk run cutscenes from playing if you go back into Milk Road
+            CLEAR_WEEKEVENTREG(WEEKEVENTREG_31_80);
             Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_MET_CREMIA);
         }
     });
