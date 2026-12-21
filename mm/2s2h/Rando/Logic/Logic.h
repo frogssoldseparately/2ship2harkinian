@@ -785,6 +785,11 @@ inline bool CanKillEnemy(ActorId EnemyId) {
 }
 
 #define HAS_NPC_SOUL(name) (HaveNpcSoul(RI_SOUL_NPC_##name))
+#define CAN_BUY_FROM_TRADING_POST                                                                                    \
+    (HAS_NPC_SOUL(CURIOSITY_SHOP_MAN) &&                                                                             \
+         (BETWEEN(TIME_DAY1_AM_06_00, TIME_NIGHT1_PM_09_00) || BETWEEN(TIME_DAY2_AM_06_00, TIME_NIGHT2_PM_09_00)) || \
+     HAS_NPC_SOUL(SHOPKEEPER_PARTTIMER) &&                                                                           \
+         (BETWEEN(TIME_NIGHT1_PM_10_00, TIME_DAY2_AM_06_00) || BETWEEN(TIME_NIGHT2_PM_10_00, TIME_NIGHT3_PM_09_00)))
 
 } // namespace Logic
 

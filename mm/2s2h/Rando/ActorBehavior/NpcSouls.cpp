@@ -183,8 +183,6 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_STONE_HEISHI, RI_SOUL_NPC_SHIRO },
     // Shooting Gallery Guy - Town and Swamp
     { ACTOR_EN_SYATEKI_MAN,  RI_SOUL_NPC_SHOOTING_GALLERY_GUYS },
-    // Shopkeepers - Trading Post, Bomb, Goron, and Zora
-    { ACTOR_EN_SOB1,         RI_SOUL_NPC_SHOPKEEPERS },
     // Soldiers
     { ACTOR_EN_STOP_HEISHI,  RI_SOUL_NPC_SOLDIERS },
     { ACTOR_EN_HEISHI,       RI_SOUL_NPC_SOLDIERS },
@@ -311,10 +309,18 @@ bool ShouldPreventEnInvadepohInit(Actor* actor) {
 
 bool ShouldPreventShopkeepersInit(Actor* actor) {
     s16 sceneId = gPlayState->sceneId;
-    if (sceneId == SCENE_8ITEMSHOP && CURRENT_TIME < CLOCK_TIME(21, 0)) {
-        return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
+    if (sceneId == SCENE_8ITEMSHOP) {
+        if (CURRENT_DAY != 3 && CURRENT_TIME < CLOCK_TIME(21, 0)) {
+            return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
+        }
+        return IsNpcSoulMissing(RI_SOUL_NPC_SHOPKEEPER_PARTTIMER);
+    } else if (sceneId == SCENE_BOMYA) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_SHOPKEEPER_BOMB);
+    } else if (sceneId == SCENE_GORONSHOP) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_SHOPKEEPER_GORON);
+    } else if (sceneId == SCENE_BANDROOM) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_SHOPKEEPER_ZORA);
     }
-    return IsNpcSoulMissing(RI_SOUL_NPC_SHOPKEEPERS);
 }
 
 bool ShouldPreventDekuFlowerInit(Actor* actor) {

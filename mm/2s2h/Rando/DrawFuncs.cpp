@@ -146,6 +146,7 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Shooting Gallery Man */ #include "assets/objects/object_shn/object_shn.h"
 /* Shopkeeper Bomb */   #include "assets/objects/object_rsn/object_rsn.h"
 /* Shopkeeper Goron */  #include "assets/objects/object_mastergolon/object_mastergolon.h"
+/* Shopkeeper Trading */ #include "assets/objects/object_ani/object_ani.h"
 /* Shopkeeper Zora */   #include "assets/objects/object_masterzoora/object_masterzoora.h"
 /* Soldier Viscen */    #include "assets/objects/object_bai/object_bai.h"
 /* Spider House Cursed */ #include "assets/objects/object_ssh/object_ssh.h"
@@ -2885,14 +2886,23 @@ extern void DrawShootingGalleryGuy() {
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
-void DrawShopkeeperBomb() {
+extern void DrawShopkeeperBomb() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBombShopkeeperEyeTex);
     SETUP_DRAW(BOMB_SHOPKEEPER_LIMB_MAX);
+
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(BOMB_SHOPKEEPER_LIMB_MAX, gBombShopkeeperSkel, gBombShopkeeperSwayAnim);
+
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
 s32 EnSob1_GoronShopkeeper_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
@@ -2903,15 +2913,52 @@ s32 EnSob1_GoronShopkeeper_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx*
     return false;
 }
 
-void DrawShopkeeperGoron() {
+extern void DrawShopkeeperGoron() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gGoronEyeOpenTex);
     SETUP_DRAW(GORON_LIMB_MAX);
+
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(GORON_LIMB_MAX, gGoronSkel, gGoronShopkeeperAnim);
+
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
                           EnSob1_GoronShopkeeper_OverrideLimbDraw, NULL, NULL);
+
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+}
+
+s32 EnOssan_PartTimer_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
+                                       Actor* thisx) {
+    if (limbIndex == ANI_LIMB_HEAD) {
+        Matrix_Translate(CVarGetFloat(CVAR_COSMETIC("Silly.GoronNeckLength"), 0.0f), 0.0f, 0.0f, MTXMODE_APPLY);
+    }
+    return false;
+}
+
+extern void DrawShopkeeperPartTimer() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gAniOpenEyeTex);
+    SETUP_DRAW(ANI_LIMB_MAX);
+
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+    SETUP_FLEX_SKEL(ANI_LIMB_MAX, gAniSkel, gAniStandingNormalAnim);
+
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnOssan_PartTimer_OverrideLimbDraw, NULL, NULL);
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
 Gfx* EnSob1_EndDList(GraphicsContext* gfxCtx) {
@@ -2923,40 +2970,23 @@ Gfx* EnSob1_EndDList(GraphicsContext* gfxCtx) {
     return gfxHead;
 }
 
-void DrawShopkeeperZora() {
+extern void DrawShopkeeperZora() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gZoraEyeOpenTex);
     SETUP_DRAW(ZORA_LIMB_MAX);
+
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(ZORA_LIMB_MAX, gZoraSkel, gZoraShopkeeperAnim);
+
     gSPSegment(POLY_OPA_DISP++, 0x0C, (uintptr_t)EnSob1_EndDList(gPlayState->state.gfxCtx));
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-}
-
-extern void DrawShopkeepers() {
-    f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
-    f32 flameScale = 15.0f;
-    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
-    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-
-    Matrix_Push();
-    Matrix_Translate(0, 0, 1000.0f, MTXMODE_APPLY);
-    Matrix_RotateYS(0, MTXMODE_APPLY);
-    DrawShopkeeperBomb();
-    Matrix_Pop();
-    Matrix_Push();
-    Matrix_Translate(866.0f, 0, -500.0f, MTXMODE_APPLY);
-    Matrix_RotateYS(DEG_TO_BINANG(120.0f), MTXMODE_APPLY);
-    DrawShopkeeperGoron();
-    Matrix_Pop();
-    Matrix_Push();
-    Matrix_Translate(-866.0f, 0, -500.0f, MTXMODE_APPLY);
-    Matrix_RotateYS(DEG_TO_BINANG(-120.0f), MTXMODE_APPLY);
-    DrawShopkeeperZora();
-    Matrix_Pop();
-
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 

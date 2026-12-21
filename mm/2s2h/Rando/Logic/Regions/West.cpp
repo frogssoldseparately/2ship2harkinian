@@ -397,9 +397,9 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_ZORA_HALL_SHOP] = RandoRegion{ .name = "Shop", .sceneId = SCENE_BANDROOM,
         .checks = {
-            CHECK(RC_ZORA_SHOP_ITEM_01, HAS_NPC_SOUL(SHOPKEEPERS) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_01)),
-            CHECK(RC_ZORA_SHOP_ITEM_02, HAS_NPC_SOUL(SHOPKEEPERS) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_02)),
-            CHECK(RC_ZORA_SHOP_ITEM_03, HAS_NPC_SOUL(SHOPKEEPERS) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_03)),
+            CHECK(RC_ZORA_SHOP_ITEM_01, HAS_NPC_SOUL(SHOPKEEPER_ZORA) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_01)),
+            CHECK(RC_ZORA_SHOP_ITEM_02, HAS_NPC_SOUL(SHOPKEEPER_ZORA) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_02)),
+            CHECK(RC_ZORA_SHOP_ITEM_03, HAS_NPC_SOUL(SHOPKEEPER_ZORA) && CAN_AFFORD(RC_ZORA_SHOP_ITEM_03)),
         },
         .exits = { //     TO                                         FROM
             EXIT(ENTRANCE(ZORA_HALL, 2),                    ENTRANCE(ZORA_HALL_ROOMS, 5), true),
