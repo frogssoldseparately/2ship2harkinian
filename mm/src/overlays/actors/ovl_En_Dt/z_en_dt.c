@@ -420,7 +420,7 @@ void EnDt_OfferRegularTalk(EnDt* this, PlayState* play) {
         this->showedCouplesMask = false;
         this->textIdIndex = 0;
 
-        if (GameInteractor_Should(VB_REACT_TO_COUPLES_MASK, Player_GetMask(play) == PLAYER_MASK_COUPLE)) {
+        if (Player_GetMask(play) == PLAYER_MASK_COUPLE) {
             this->textIdIndex = 11;
             this->showedCouplesMask = true;
 

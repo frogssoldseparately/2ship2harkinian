@@ -267,11 +267,14 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
                 // Prevent Postman from delivering Kafei's letter?
                 return IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) || IsNpcSoulMissing(RI_SOUL_NPC_ANJU);
             }
-        case RI_SOUL_NPC_SHOPKEEPERS:
-            if (sceneId == SCENE_8ITEMSHOP && CURRENT_TIME < CLOCK_TIME(21, 0)) {
-                // Prevent Curiosity Shop Man from running daytime Trading Post?
-                return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
+            break;
+        case RI_SOUL_NPC_CARPENTERS:
+        case RI_SOUL_NPC_SOLDIERS:
+            if (sceneId == SCENE_SONCHONOIE) {
+                return IsNpcSoulMissing(RI_SOUL_NPC_MAYOR_DOTOUR) || IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS) ||
+                       IsNpcSoulMissing(RI_SOUL_NPC_SOLDIERS);
             }
+            break;
     }
 
     return false;
