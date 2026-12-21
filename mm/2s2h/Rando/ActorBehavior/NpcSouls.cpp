@@ -463,20 +463,25 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
                      }
                  });
 
+    // When the player doesn't have Story Cutscenes skipped.
     COND_VB_SHOULD(VB_FULL_CREMIA_ESCORT, shouldRegister, {
         ObjUm* objUm = va_arg(args, ObjUm*);
         if (IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
             *should = false;
             CutsceneManager_Stop(objUm->dyna.actor.csId);
             Audio_SetCutsceneFlag(false);
-            SET_WEEKEVENTREG(WEEKEVENTREG_59_02);
-            SET_WEEKEVENTREG(WEEKEVENTREG_14_01);
+            // Keep misc Milk Run cutscenes from playing errantly.
+            CLEAR_WEEKEVENTREG(WEEKEVENTREG_31_80);
             gSaveContext.nextCutsceneIndex = 0;
             gPlayState->nextEntrance = ENTRANCE(TERMINA_FIELD, 13);
             gPlayState->transitionType = TRANS_TYPE_64;
             gSaveContext.nextTransitionType = TRANS_TYPE_FADE_WHITE;
             gPlayState->transitionTrigger = TRANS_TRIGGER_START;
-            gSaveContext.save.time += CLOCK_TIME(1, 0) + 2;
+            if (gSaveContext.save.timeSpeedOffset == -2) {
+                gSaveContext.save.time += 0xE0B; // ~1 hour 19 min
+            } else {
+                gSaveContext.save.time += 0x1471; // ~1 hour 55 min
+            }
         }
     });
 
@@ -497,15 +502,18 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 }
 
 void RegisterAltSkipMilkCutscenes() {
+    // When the player has Story Cutscenes skipped.
     COND_VB_SHOULD(VB_PLAY_TRANSITION_CS, CVAR && IS_RANDO, {
         if (gSaveContext.save.cutsceneIndex == 0x0 && gSaveContext.save.entrance == ENTRANCE(ROMANI_RANCH, 11) &&
             RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS] == RO_GENERIC_ON && IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
             gSaveContext.save.cutsceneIndex = 0;
             gSaveContext.save.entrance = ENTRANCE(TERMINA_FIELD, 13);
-            SET_WEEKEVENTREG(WEEKEVENTREG_59_02);
-            SET_WEEKEVENTREG(WEEKEVENTREG_14_01);
-            // JasonTODO: set the proper amount of elapsed time
-            gSaveContext.save.time += CLOCK_TIME(1, 0) + 2 + 0x50a;
+            CLEAR_WEEKEVENTREG(WEEKEVENTREG_31_80);
+            if (gSaveContext.save.timeSpeedOffset == -2) {
+                gSaveContext.save.time += 0x1199; // ~1 hour 39 min
+            } else {
+                gSaveContext.save.time += 0x1F1C; // ~2 hour 55 min
+            }
         }
     });
 }

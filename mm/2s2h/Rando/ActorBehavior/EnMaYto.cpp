@@ -130,9 +130,6 @@ void Rando::ActorBehavior::InitEnMaYtoBehavior() {
                 RANDO_SAVE_CHECKS[RC_CREMIA_ESCORT].eligible = true;
                 Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_RECEIVED_ROMANIS_MASK);
                 Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_ESCORTED_CREMIA);
-            } else {
-                // Keep misc Milk Run cutscenes from playing errantly.
-                CLEAR_WEEKEVENTREG(WEEKEVENTREG_31_80);
             }
             SET_WEEKEVENTREG(WEEKEVENTREG_14_01);
             Message_BombersNotebookQueueEvent(gPlayState, BOMBERS_NOTEBOOK_EVENT_MET_CREMIA);
