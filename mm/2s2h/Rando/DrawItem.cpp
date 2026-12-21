@@ -509,7 +509,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_DOGS,                     DrawDog },
     { RI_SOUL_NPC_EVAN,                     DrawEvan },
     { RI_SOUL_NPC_FISHERMAN,                DrawFisherman },
-    { RI_SOUL_NPC_FLAT_SHARP,               DrawFlat },
+    { RI_SOUL_NPC_FLAT,                     DrawComposerFlat },
     { RI_SOUL_NPC_FROGS,                    DrawFrog },
     { RI_SOUL_NPC_GABORA_AND_ZUBORA,        DrawGaboraAndZubora },
     { RI_SOUL_NPC_GORMAN_BROS,              DrawGormanBros },
@@ -544,6 +544,7 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_ROSA_SISTERS,             DrawRosaSisters },
     { RI_SOUL_NPC_SAKON,                    DrawSakon },
     { RI_SOUL_NPC_SCRUB_SALESMEN,           DrawScrubSalesman },
+    { RI_SOUL_NPC_SHARP,                    DrawComposerSharp },
     { RI_SOUL_NPC_SHIRO,                    DrawShiro },
     { RI_SOUL_NPC_SHOOTING_GALLERY_GUYS,    DrawShootingGalleryGuy },
     { RI_SOUL_NPC_SHOPKEEPER_BOMB,          DrawShopkeeperBomb },
@@ -790,7 +791,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_DOGS:
         case RI_SOUL_NPC_EVAN:
         case RI_SOUL_NPC_FISHERMAN:
-        case RI_SOUL_NPC_FLAT_SHARP:
+        case RI_SOUL_NPC_FLAT:
         case RI_SOUL_NPC_FROGS:
         case RI_SOUL_NPC_GABORA_AND_ZUBORA:
         case RI_SOUL_NPC_GORMAN_BROS:
@@ -825,6 +826,7 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_ROSA_SISTERS:
         case RI_SOUL_NPC_SAKON:
         case RI_SOUL_NPC_SCRUB_SALESMEN:
+        case RI_SOUL_NPC_SHARP:
         case RI_SOUL_NPC_SHIRO:
         case RI_SOUL_NPC_SHOOTING_GALLERY_GUYS:
         case RI_SOUL_NPC_SHOPKEEPER_BOMB:

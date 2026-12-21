@@ -16,6 +16,7 @@ extern "C" {
 #include "overlays/actors/ovl_En_Toto/z_en_toto.h"
 #include "overlays/actors/ovl_Obj_Um/z_obj_um.h"
 #include "overlays/actors/ovl_En_Invadepoh/z_en_invadepoh.h"
+#include "overlays/actors/ovl_En_Po_Composer/z_en_po_composer.h"
 #include "overlays/actors/ovl_En_Horse/z_en_horse.h"
 }
 
@@ -97,8 +98,6 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_ZOS,          RI_SOUL_NPC_EVAN },
     // Fisherman
     { ACTOR_EN_TSN,          RI_SOUL_NPC_FISHERMAN },
-    // Flat and Sharp
-    { ACTOR_EN_PO_COMPOSER,  RI_SOUL_NPC_FLAT_SHARP },
     // Frogs
     { ACTOR_EN_MINIFROG,     RI_SOUL_NPC_FROGS },
     // Gabora and Zubora
@@ -260,7 +259,7 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
             }
             break;
         case RI_SOUL_NPC_POSTMAN:
-            // JasonTODO: maybe postman should still try to deliver if the recipient doesn't exist?
+            // JasonTODO: replace this with something better. This is a bit jank
             if (sceneId == SCENE_YADOYA) {
                 // Prevent Postman from delivering Kafei's letter?
                 return IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) || IsNpcSoulMissing(RI_SOUL_NPC_ANJU);
@@ -346,8 +345,14 @@ bool ShouldPreventEnHorseInit(Actor* actor) {
     return false;
 }
 
+bool ShouldPreventComposerInit(Actor* actor) {
+    if (POE_COMPOSER_IS_FLAT(actor)) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_FLAT);
+    }
+    return IsNpcSoulMissing(RI_SOUL_NPC_SHARP);
+}
+
 void Rando::ActorBehavior::InitNpcSoulsBehavior() {
-    // JasonTODO: Individual actor stuff needs to be moved to the appropriate files
     bool shouldRegister = IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS];
 
     // Handle actor update suppression
@@ -381,7 +386,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     // Prevent Alien types that take on the appearance of NPC's if the respective soul isn't owned.
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_INVADEPOH, ShouldPreventEnInvadepohInit(actor));
 
-    // JasonTODO: split shopkeepers up into their own souls
     // Shopkeepers are special.
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_OSSAN, ShouldPreventShopkeepersInit(actor));
 
@@ -391,12 +395,15 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     // Large Scrub Flowers
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_OBJ_ETCETERA, ShouldPreventDekuFlowerInit(actor));
 
+    // Flat and Sharp
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_PO_COMPOSER, ShouldPreventComposerInit(actor));
+
     // Miscellaneous changes to accompany the presence/absense of various NPC's.
 
     // Flat's Tomb relies on having the Flat and Sharp soul. The tomb is made targetable by an action function, so
     // supressing updates is all that's needed here.
     COND_ID_HOOK(ShouldActorUpdate, ACTOR_BG_HAKA_TOMB, shouldRegister, [](Actor* actor, bool* should) {
-        if (IsNpcSoulMissing(RI_SOUL_NPC_FLAT_SHARP)) {
+        if (IsNpcSoulMissing(RI_SOUL_NPC_FLAT)) {
             *should = false;
         }
     });
@@ -503,8 +510,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
             *should = false;
         }
     });
-
-    // JasonTODO: handle Postman/Anju and Postman/Kafei interactions. Remove the stuff that deletes him.
 }
 
 void RegisterAltSkipMilkCutscenes() {

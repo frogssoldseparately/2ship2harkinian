@@ -1655,6 +1655,51 @@ extern void DrawCarpenter() {
     Matrix_Pop();
 }
 
+s32 EnPoComposer_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == POE_COMPOSER_LIMB_LANTERN) {
+        *dList = NULL;
+    } else if (limbIndex == POE_COMPOSER_LIMB_HEAD) {
+        *dList = (Gfx*)gPoeComposerFlatHeadDL;
+    }
+    return false;
+}
+
+void DrawComposer(uintptr_t clothingColor1, uintptr_t clothingColor2) {
+    f32 scale = 0.008f;
+    f32 yTrans = -2600.0f;
+    f32 flameScale = 12.0f;
+    SETUP_DRAW(POE_COMPOSER_LIMB_MAX);
+
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+    SETUP_FLEX_SKEL(POE_COMPOSER_LIMB_MAX, gPoeComposerSkel, gPoeComposerIdleAnim);
+
+    gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 255, 255, 210, 0));
+    gSPSegment(POLY_OPA_DISP++, 0x0A, clothingColor1);
+    gSPSegment(POLY_OPA_DISP++, 0x0B, clothingColor2);
+    gSPSegment(POLY_OPA_DISP++, 0x0C, (uintptr_t)gActorSetupOpaDL);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnPoComposer_OverrideLimbDraw, NULL, NULL);
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+}
+
+extern void DrawComposerFlat() {
+    uintptr_t clothingColor1 = (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 80, 110, 90, 255);
+    uintptr_t clothingColor2 = (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 100, 90, 100, 255);
+
+    DrawComposer(clothingColor1, clothingColor2);
+}
+
+extern void DrawComposerSharp() {
+    uintptr_t clothingColor1 = (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 75, 20, 25, 255);
+    uintptr_t clothingColor2 = (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 90, 85, 50, 255);
+
+    DrawComposer(clothingColor1, clothingColor2);
+}
+
 extern void DrawCow() {
     f32 scale = 0.006f;
     f32 yTrans = -4000.0f;
@@ -1923,37 +1968,6 @@ extern void DrawFisherman() {
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
-
-    CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-}
-
-s32 EnPoComposer_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
-    if (limbIndex == POE_COMPOSER_LIMB_LANTERN) {
-        *dList = NULL;
-    } else if (limbIndex == POE_COMPOSER_LIMB_HEAD) {
-        *dList = (Gfx*)gPoeComposerFlatHeadDL;
-    }
-    return false;
-}
-
-extern void DrawFlat() {
-    f32 scale = 0.008f;
-    f32 yTrans = -2600.0f;
-    f32 flameScale = 12.0f;
-    SETUP_DRAW(POE_COMPOSER_LIMB_MAX);
-
-    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
-    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(POE_COMPOSER_LIMB_MAX, gPoeComposerSkel, gPoeComposerIdleAnim);
-
-    gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 255, 255, 210, 0));
-    gSPSegment(POLY_OPA_DISP++, 0x0A, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 80, 110, 90, 255));
-    gSPSegment(POLY_OPA_DISP++, 0x0B, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 100, 90, 100, 255));
-    gSPSegment(POLY_OPA_DISP++, 0x0C, (uintptr_t)gActorSetupOpaDL);
-    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
-                          EnPoComposer_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });

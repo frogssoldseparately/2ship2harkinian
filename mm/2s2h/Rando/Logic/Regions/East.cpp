@@ -31,7 +31,7 @@ static RegisterShipInitFunc initFunc([]() {
     };
     Regions[RR_BENEATH_THE_GRAVEYARD_NIGHT_1_BOSS] = RandoRegion{ .name = "Night 1 Boss", .sceneId = SCENE_HAKASHITA,
         .checks = {
-            CHECK(RC_BENEATH_THE_GRAVEYARD_SONG_OF_STORMS, CanKillEnemy(ACTOR_EN_IK)),
+            CHECK(RC_BENEATH_THE_GRAVEYARD_SONG_OF_STORMS, HAS_NPC_SOUL(FLAT) && CanKillEnemy(ACTOR_EN_IK)),
             CHECK(RC_ENEMY_DROP_IRON_KNUCKLE, CanKillEnemy(ACTOR_EN_IK)),
         },
         .connections = {
@@ -112,7 +112,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(IKANA_CANYON, 13),                ENTRANCE(IKANA_CANYON, 14), true),
         },
         .events = {
-            EVENT(RE_BREAK_SHARP_CURSE, HAS_NPC_SOUL(FLAT_SHARP) && CAN_PLAY_SONG(STORMS)),
+            EVENT(RE_BREAK_SHARP_CURSE, HAS_NPC_SOUL(SHARP) && CAN_PLAY_SONG(STORMS)),
         },
     };
     Regions[RR_IKANA_CANYON_GROTTO] = RandoRegion{ .name = "Ikana Canyon Grotto", .sceneId = SCENE_KAKUSIANA,
