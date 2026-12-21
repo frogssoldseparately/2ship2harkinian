@@ -9,6 +9,8 @@ extern "C" {
 #include "variables.h"
 #include "functions.h"
 
+#include "overlays/actors/ovl_En_Gm/z_en_gm.h"
+#include "overlays/actors/ovl_En_Al/z_en_al.h"
 #include "overlays/actors/ovl_En_Baba/z_en_baba.h"
 #include "overlays/actors/ovl_En_Door/z_en_door.h"
 #include "overlays/actors/ovl_En_Toto/z_en_toto.h"
@@ -326,6 +328,15 @@ bool ShouldPreventDekuFlowerInit(Actor* actor) {
     return false;
 }
 
+bool ShouldPreventEnHorseInit(Actor* actor) {
+    EnHorse* enHorse = (EnHorse*)actor;
+    if (gPlayState->sceneId == SCENE_F01 && enHorse->type == HORSE_TYPE_DONKEY &&
+        IsNpcSoulMissing(RI_SOUL_NPC_CREMIA)) {
+        return true;
+    }
+    return false;
+}
+
 void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     // JasonTODO: Individual actor stuff needs to be moved to the appropriate files
     bool shouldRegister = IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS];
@@ -356,8 +367,7 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     });
 
     // Cremia's donkeys shouldn't update if Cremia's soul isn't owned.
-    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_HORSE, gPlayState->sceneId == SCENE_F01 && ENHORSE_IS_DONKEY_TYPE(actor) &&
-                                                     IsNpcSoulMissing(RI_SOUL_NPC_CREMIA));
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_HORSE, ShouldPreventEnHorseInit(actor));
 
     // Prevent Alien types that take on the appearance of NPC's if the respective soul isn't owned.
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_INVADEPOH, ShouldPreventEnInvadepohInit(actor));
@@ -371,9 +381,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
     // Large Scrub Flowers
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_OBJ_ETCETERA, ShouldPreventDekuFlowerInit(actor));
-
-    // JasonTODO: prevent Romani's/Cremia's dialogues in Barn/House when souls aren't owned
-    // JasonTODO: handle Madame Aroma/Gorman/Toto conversation in Mayor's Residence
 
     // Miscellaneous changes to accompany the presence/absense of various NPC's.
 
@@ -453,43 +460,6 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
                      }
                  });
 
-    COND_VB_SHOULD(VB_MSG_SCRIPT_CHECK_ITEM, shouldRegister, {
-        Actor* actor = va_arg(args, Actor*);
-        u16 item = va_arg(args, u16);
-
-        // The postman can't deliver the letter if Madame Aroma doesn't exist.
-        if (actor->id == ACTOR_EN_PM && item == ITEM_LETTER_MAMA) {
-            *should = !IsNpcSoulMissing(RI_SOUL_NPC_MADAME_AROMA);
-        }
-    });
-
-    COND_VB_SHOULD(VB_EN_FSN_HAS_BIGGER_BOMB_BAG, shouldRegister, {
-        if (IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY) && !IsNpcSoulMissing(RI_SOUL_NPC_SAKON)) {
-            *should = false;
-        }
-    });
-
-    COND_VB_SHOULD(VB_EN_SOB1_HAS_BIGGER_BOMB_BAG, shouldRegister, {
-        if (IsNpcSoulMissing(RI_SOUL_NPC_SAKON) && !IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY)) {
-            // It's after the time Bomb Shop Lady walks through North Clock Town
-            *should = CURRENT_DAY > 1 || CURRENT_TIME > CLOCK_TIME(0, 30);
-        }
-    });
-
-    COND_VB_SHOULD(VB_START_CUTSCENE, shouldRegister, {
-        s16* csId = va_arg(args, s16*);
-        Actor* actor = va_arg(args, Actor*);
-
-        if (gPlayState->sceneId == SCENE_MILK_BAR && *csId == 14 && IsNpcSoulMissing(RI_SOUL_NPC_GORMAN)) {
-            *should = false;
-            // "Bravo!!! ..."
-            Message_StartTextbox(gPlayState, 0x2B34, actor);
-        }
-    });
-
-    COND_VB_SHOULD(VB_SET_WINDFISH_FLAGS, shouldRegister, { *should = !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN); });
-
-    // Some flags need to be set. If you go to milk road after, it pulls you into the cutscene
     COND_VB_SHOULD(VB_FULL_CREMIA_ESCORT, shouldRegister, {
         ObjUm* objUm = va_arg(args, ObjUm*);
         if (IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
@@ -507,23 +477,9 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
         }
     });
 
-    COND_VB_SHOULD(VB_PREVENT_SETUP_MIDNIGHT_MEETING, shouldRegister, {
-        if (IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) || IsNpcSoulMissing(RI_SOUL_NPC_POSTMAN)) {
-            *should = true;
-        }
-    });
-
-    COND_VB_SHOULD(VB_GIVE_ESCORT_REWARD, shouldRegister, { *should = !IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS); });
-
     COND_ID_HOOK(OnSceneInit, SCENE_00KEIKOKU, shouldRegister, [](s8 sceneId, s8 spawnNum) {
         if (spawnNum == 13 && IsNpcSoulMissing(RI_SOUL_NPC_GORMAN_BROS)) {
             CustomMessage::StartTextbox("You had an uneventful ride back to town.", { .textboxType = 2 });
-        }
-    });
-
-    COND_VB_SHOULD(VB_REACT_TO_COUPLES_MASK, shouldRegister, {
-        if (IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS) || IsNpcSoulMissing(RI_SOUL_NPC_SOLDIERS)) {
-            *should = false;
         }
     });
 
@@ -533,6 +489,8 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
             *should = false;
         }
     });
+
+    // JasonTODO: handle Postman/Anju and Postman/Kafei interactions. Remove the stuff that deletes him.
 }
 
 void RegisterAltSkipMilkCutscenes() {

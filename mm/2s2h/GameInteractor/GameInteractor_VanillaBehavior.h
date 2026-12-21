@@ -809,6 +809,14 @@ typedef enum {
 
     // #### `result`
     // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*EnAl`
+    VB_EN_AL_START_CONVERSATION,
+
+    // #### `result`
+    // ```c
     // !CHECK_WEEKEVENTREG(WEEKEVENTREG_RECOVERED_STOLEN_BOMB_BAG) && !CHECK_WEEKEVENTREG(WEEKEVENTREG_SAKON_DEAD)
     // ```
     // #### `args`
@@ -822,6 +830,14 @@ typedef enum {
     // #### `args`
     // - None
     VB_EN_FSN_HAS_ITEMS,
+
+    // #### `result`
+    // ```c
+    // true
+    // ```
+    // #### `args`
+    // - `*ScheduleOutput`
+    VB_EN_GM_START_CONVERSATION,
 
     // #### `result`
     // ```c
@@ -910,14 +926,6 @@ typedef enum {
     // #### `args`
     // - `*EnGeg`
     VB_GIVE_DON_GERO_MASK,
-
-    // #### `result`
-    // ```c
-    // true
-    // ```
-    // #### `args`
-    // - None
-    VB_GIVE_ESCORT_REWARD,
 
     // unused
     VB_GIVE_HONEY_DARLING_REWARD,
