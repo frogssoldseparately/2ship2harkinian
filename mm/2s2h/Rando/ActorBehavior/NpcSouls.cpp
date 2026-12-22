@@ -180,8 +180,6 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_SELLNUTS,     RI_SOUL_NPC_SCRUB_SALESMEN },
     // Shiro
     { ACTOR_EN_STONE_HEISHI, RI_SOUL_NPC_SHIRO },
-    // Shooting Gallery Guy - Town and Swamp
-    { ACTOR_EN_SYATEKI_MAN,  RI_SOUL_NPC_SHOOTING_GALLERY_GUYS },
     // Soldiers
     { ACTOR_EN_STOP_HEISHI,  RI_SOUL_NPC_SOLDIERS },
     { ACTOR_EN_HEISHI,       RI_SOUL_NPC_SOLDIERS },
@@ -361,6 +359,13 @@ bool ShouldPreventEnSthInit(Actor* actor) {
     return IsNpcSoulMissing(RI_SOUL_NPC_SPIDER_HOUSE_OCEAN_MAN);
 }
 
+bool ShouldPreventEnSyatekiManInit(Actor* actor) {
+    if (gPlayState->sceneId == SCENE_SYATEKI_MIZU) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_SHOOTING_GALLERY_TOWN);
+    }
+    return IsNpcSoulMissing(RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP);
+}
+
 void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     bool shouldRegister = IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS];
 
@@ -412,6 +417,9 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
     // Ocean and Swamp Spider House Men
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_STH, ShouldPreventEnSthInit(actor));
+
+    // Shooting Gallery Guys
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_SYATEKI_MAN, ShouldPreventEnSyatekiManInit(actor));
 
     // Miscellaneous changes to accompany the presence/absense of various NPC's.
 

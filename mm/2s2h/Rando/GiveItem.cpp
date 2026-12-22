@@ -428,7 +428,8 @@ void Rando::GiveItem(RandoItemId randoItemId) {
         case RI_SOUL_NPC_SCRUB_SALESMEN:
         case RI_SOUL_NPC_SHARP:
         case RI_SOUL_NPC_SHIRO:
-        case RI_SOUL_NPC_SHOOTING_GALLERY_GUYS:
+        case RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP:
+        case RI_SOUL_NPC_SHOOTING_GALLERY_TOWN:
         case RI_SOUL_NPC_SHOPKEEPER_BOMB:
         case RI_SOUL_NPC_SHOPKEEPER_GORON:
         case RI_SOUL_NPC_SHOPKEEPER_PARTTIMER:

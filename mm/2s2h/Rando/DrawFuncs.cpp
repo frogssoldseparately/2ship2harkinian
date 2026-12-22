@@ -134,6 +134,7 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Monkey */            #include "assets/objects/object_mnk/object_mnk.h"
 /* Mr. Barten */        #include "assets/objects/object_tab/object_tab.h"
 /* Pamela */            #include "assets/objects/object_pamera/object_pamera.h"
+/* Pamela's Father */   #include "assets/objects/object_harfgibud/object_harfgibud.h"
 /* Pierre */            #include "assets/objects/object_ka/object_ka.h"
 /* Playground Scrub */  #include "assets/objects/object_dnt/object_dnt.h"
 /* Postman */           #include "assets/objects/object_mm/object_mm.h"
@@ -162,6 +163,7 @@ Gfx* EnKnight_BuildEmptyDL(GraphicsContext* gfxCtx);
 /* Treasure Game Gal */ #include "assets/objects/object_bg/object_bg.h"
 /* Zora */              #include "assets/objects/object_zo/object_zo.h"
 /* Zora Lulu */         #include "assets/objects/object_zov/object_zov.h"
+/* Zubora */            #include "assets/objects/object_kbt/object_kbt.h"
 
 // Clock
 void ObjTokeidai_RotateOnMinuteChange(ObjTokeidai* thisx, s32 playSfx);
@@ -222,6 +224,13 @@ extern void DrawEnLight(Color_RGB8 flameColor, Vec3f flameSize) {
         lastUpdate = gPlayState->state.frames;
         unk_144++;
     }
+}
+
+void DrawDisplacedEnLight(Color_RGB8 flameColor, f32 flameSize, f32 flameOffset) {
+    Matrix_Push();
+    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
+    DrawEnLight(flameColor, { flameSize, flameSize, flameSize });
+    Matrix_Pop();
 }
 
 // Limb Override Functions
@@ -1429,8 +1438,9 @@ void Shared_TransformLimbDraw(PlayState* play, s32 limbIndex, Actor* thisx) {
 
 extern void DrawAnju() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gAnju1EyeComfortTex);
     static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gAnju1MouthHappyTex);
     SETUP_DRAW(ANJU1_LIMB_MAX);
@@ -1447,13 +1457,14 @@ extern void DrawAnju() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawAnjusGrandma() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
     SETUP_DRAW(NB_LIMB_MAX);
 
     Gfx_SetupDL37_Opa(gPlayState->state.gfxCtx);
@@ -1465,7 +1476,7 @@ extern void DrawAnjusGrandma() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnGinkoMan_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -1477,8 +1488,9 @@ s32 EnGinkoMan_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec
 
 extern void DrawBankTeller() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
     SETUP_DRAW(OBJECT_BOJ_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1492,13 +1504,14 @@ extern void DrawBankTeller() {
                           EnGinkoMan_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawBeanSeller() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
     SETUP_DRAW(BEAN_SALESMAN_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1509,13 +1522,14 @@ extern void DrawBeanSeller() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawBeavers() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
     SETUP_DRAW(BEAVER_OLDER_BROTHER_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1526,7 +1540,7 @@ extern void DrawBeavers() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnBaba_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -1538,8 +1552,9 @@ s32 EnBaba_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* 
 
 extern void DrawBombShopLady() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBombShopLadyEyeTex);
     SETUP_DRAW(BOMB_SHOP_LADY_LIMB_MAX);
 
@@ -1553,12 +1568,10 @@ extern void DrawBombShopLady() {
                                    EnBaba_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 Shared_BombersOverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
-    // While this does also remove Jim's blowgun, he doesn't have it with him during hide and seek. Probably not a big
-    // deal.
     if (limbIndex == OBJECT_CS_LIMB_0F || limbIndex == OBJECT_CS_LIMB_13 || limbIndex == OBJECT_CS_LIMB_14) {
         *dList = NULL;
     }
@@ -1592,8 +1605,9 @@ extern void DrawBombers() {
     static uintptr_t blueShirtTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberNumber2Tex);
     static uintptr_t blueBandanaTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBomberBlueBandanaDL);
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
 
@@ -1617,7 +1631,7 @@ extern void DrawBombers() {
     DrawBomberGeneric(blueShirtTexture, blueBandanaTexture);
     Matrix_Pop();
 
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawButterflies() {
@@ -1639,9 +1653,8 @@ extern void DrawButterflies() {
 
 extern void DrawCarpenter() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = 0.0f;
     SETUP_DRAW(OBJECT_TORYO_LIMB_MAX);
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
@@ -1649,10 +1662,8 @@ extern void DrawCarpenter() {
     SETUP_FLEX_SKEL(OBJECT_TORYO_LIMB_MAX, object_toryo_Skel_007150, object_toryo_Anim_000E50);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnPoComposer_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -1702,7 +1713,7 @@ extern void DrawComposerSharp() {
 
 extern void DrawCow() {
     f32 scale = 0.006f;
-    f32 yTrans = -4000.0f;
+    f32 yTrans = -5400.0f;
     f32 flameScale = 18.0f;
     SETUP_DRAW(COW_LIMB_MAX);
 
@@ -1714,12 +1725,13 @@ extern void DrawCow() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 2400.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawCremia() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gCremiaMouthSlightSmileTex);
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gCremiaEyeHappyTex);
@@ -1735,12 +1747,13 @@ extern void DrawCremia() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawCucco() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(NIW_LIMB_MAX);
 
@@ -1752,12 +1765,13 @@ extern void DrawCucco() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawCuriosityShopMan() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gFsnEyeOpenTex);
     SETUP_DRAW(FSN_LIMB_MAX);
@@ -1772,12 +1786,13 @@ extern void DrawCuriosityShopMan() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawDampe() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_tk_Tex_004390);
     SETUP_DRAW(OBJECT_TK_LIMB_MAX);
@@ -1791,7 +1806,8 @@ extern void DrawDampe() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawDarmani() {
@@ -1828,9 +1844,8 @@ s32 EnDno_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
 
 extern void DrawDekuButler() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = 0.0f;
     SETUP_DRAW(DEKU_BUTLER_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -1842,15 +1857,13 @@ extern void DrawDekuButler() {
                           EnDno_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawDekuKing() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(DEKU_KING_LIMB_MAX);
 
@@ -1862,14 +1875,14 @@ extern void DrawDekuKing() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawDekuPrincess() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = 0.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDekuPrincessEyeOpenTex);
     SETUP_DRAW(DEKU_PRINCESS_LIMB_MAX);
 
@@ -1883,17 +1896,14 @@ extern void DrawDekuPrincess() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawDekus() {
     f32 scale = 0.01f;
-    f32 yTrans = -1200.0f;
+    f32 yTrans = -2200.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = -800.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDekuPalaceGuardEyeOpenTex);
     SETUP_DRAW(DEKU_PALACE_GUARD_LIMB_MAX);
 
@@ -1906,15 +1916,13 @@ extern void DrawDekus() {
     SkelAnime_DrawOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    f32 flameOffset = 200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawDog() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(DOG_LIMB_MAX);
 
@@ -1927,14 +1935,14 @@ extern void DrawDog() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawEvan() {
     f32 scale = 0.01f;
     f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = 1200.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gEvanEyeOpenTex);
     SETUP_DRAW(EVAN_LIMB_MAX);
 
@@ -1947,16 +1955,14 @@ extern void DrawEvan() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawFisherman() {
-    f32 scale = 0.007f;
-    f32 yTrans = -3200.0f;
-    f32 flameScale = 14.0f;
+    f32 scale = 0.009f;
+    f32 yTrans = -3600.0f;
+    f32 flameScale = 11.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_tsn_Tex_0073B8);
     SETUP_DRAW(OBJECT_TSN_LIMB_MAX);
 
@@ -1970,12 +1976,13 @@ extern void DrawFisherman() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1600.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawFrog() {
     f32 scale = 0.015f;
-    f32 yTrans = -1400.0f;
+    f32 yTrans = -2200.0f;
     f32 flameScale = 6.0f;
     static Color_RGBA8 envColor = { 200, 170, 0, 255 };
     static uintptr_t eyeTexture = (uintptr_t)gFrogIrisOpenTex;
@@ -1992,31 +1999,66 @@ extern void DrawFrog() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 800.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
+}
+
+s32 EnKbt_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == OBJECT_KBT_LIMB_0E) {
+        *dList = NULL;
+    }
+    return false;
+}
+
+void DrawZubora() {
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_kbt_Tex_00B5B8);
+    static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_kbt_Tex_00A5B8);
+    SETUP_DRAW(OBJECT_KBT_LIMB_MAX);
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(OBJECT_KBT_LIMB_MAX, object_kbt_Skel_00DEE8, object_kbt_Anim_000670);
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    gSPSegment(POLY_OPA_DISP++, 0x09, mouthTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnKbt_OverrideLimbDraw, NULL, NULL);
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+s32 EnKgy_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == OBJECT_KGY_LIMB_11 || limbIndex == OBJECT_KGY_LIMB_10) {
+        *dList = NULL;
+    }
+    return false;
+}
+
+void DrawGabora() {
+    SETUP_DRAW(OBJECT_KGY_LIMB_MAX);
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(OBJECT_KGY_LIMB_MAX, object_kgy_Skel_00F910, object_kgy_Anim_004B98);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnKgy_OverrideLimbDraw, NULL, NULL);
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
 }
 
 extern void DrawGaboraAndZubora() {
-    f32 scale = 0.006f;
-    f32 yTrans = -3400.0f;
-    f32 flameScale = 16.0f;
-    f32 flameOffset = 600.0f;
-    SETUP_DRAW(OBJECT_KGY_LIMB_MAX);
-
-    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    f32 scale = 0.01f;
+    f32 yTrans = -3200.0f;
+    f32 flameScale = 12.0f;
+    f32 flameOffset = 800.0f;
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(OBJECT_KGY_LIMB_MAX, object_kgy_Skel_00F910, object_kgy_Anim_004B98);
 
     Matrix_Push();
+    Matrix_Scale(0.6f, 0.6f, 0.6f, MTXMODE_APPLY);
+    Matrix_Translate(0, 0, -1000.0f, MTXMODE_APPLY);
     Matrix_RotateYS(DEG_TO_BINANG(90.0f), MTXMODE_APPLY);
-    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    DrawGabora();
     Matrix_Pop();
 
-    CLOSE_DISPS(gPlayState->state.gfxCtx);
     Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    Matrix_Translate(0, 0, 1000.0f, MTXMODE_APPLY);
+    DrawZubora();
     Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 // Clothing colors on the two Gorman brothers depend on the step used in an animated material. Without an appropriate
@@ -2051,7 +2093,7 @@ s32 EnIn_BlueShirtOverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, 
 
 extern void DrawGormanBros() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 12.0f;
     SETUP_DRAW(OBJECT_IN_LIMB_MAX);
 
@@ -2077,12 +2119,13 @@ extern void DrawGormanBros() {
     Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawGorman() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_in2_Tex_0054A8);
     SETUP_DRAW(OBJECT_IN2_LIMB_MAX);
@@ -2097,14 +2140,15 @@ extern void DrawGorman() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawGoronElder() {
     f32 scale = 0.008f;
-    f32 yTrans = -2600.0f;
+    f32 yTrans = -4000.0f;
     f32 flameScale = 12.0f;
-    f32 flameOffset = 0.0f;
+    f32 flameOffset = 1600.0f;
     SETUP_DRAW(GORON_ELDER_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -2115,13 +2159,9 @@ extern void DrawGoronElder() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
-// JasonTODO: look into just using z_en_gk's implementation. It's the same.
 s32 EnGk_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
     if (limbIndex == OBJECT_GK_LIMB_10) {
         Matrix_Translate(CVarGetFloat(CVAR_COSMETIC("Silly.GoronNeckLength"), 0.0f), 0.0f, 0.0f, MTXMODE_APPLY);
@@ -2131,9 +2171,9 @@ s32 EnGk_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* po
 
 extern void DrawGoronEldersSon() {
     f32 scale = 0.007f;
-    f32 yTrans = -3000.0f;
+    f32 yTrans = -2400.0f - 2000.0f;
     f32 flameScale = 14.0f;
-    f32 flameOffset = 400.0f;
+    f32 flameOffset = 1800.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_gk_Tex_00F720);
     SETUP_DRAW(OBJECT_GK_LIMB_MAX);
 
@@ -2147,10 +2187,7 @@ extern void DrawGoronEldersSon() {
                                    EnGk_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 void EnGo_TransfromLimbDraw(PlayState* play, s32 limbIndex, Actor* thisx) {
@@ -2161,7 +2198,7 @@ void EnGo_TransfromLimbDraw(PlayState* play, s32 limbIndex, Actor* thisx) {
 
 extern void DrawGoron() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gGoronEyeOpenTex);
     SETUP_DRAW(GORON_LIMB_MAX);
@@ -2176,7 +2213,8 @@ extern void DrawGoron() {
                                    NULL, EnGo_TransfromLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnHs_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -2188,7 +2226,7 @@ s32 EnHs_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* po
 
 extern void DrawGrog() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(OBJECT_HS_LIMB_MAX);
 
@@ -2201,12 +2239,13 @@ extern void DrawGrog() {
                           EnHs_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawGuruGuru() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gGuruGuruEyeClosedTex);
     static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gGuruGuruMouthOpenTex);
@@ -2223,12 +2262,13 @@ extern void DrawGuruGuru() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawHoneyAndDarling() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(HONEY_AND_DARLING_LIMB_MAX);
 
@@ -2247,12 +2287,13 @@ extern void DrawHoneyAndDarling() {
     Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawKaeporaGaebora() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gOwlEyeOpenTex);
     SETUP_DRAW(OWL_PERCHING_LIMB_MAX);
@@ -2266,14 +2307,15 @@ extern void DrawKaeporaGaebora() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawKafei() {
     f32 scale = 0.01f;
-    f32 yTrans = -3000.0f;
+    f32 yTrans = -2400.0f - 2000.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = 1000.0f;
+    f32 flameOffset = 2600.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gKafeiEyesOpenTex);
     static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gKafeiMouthClosedTex);
     static Vec3s sPlayerSkeletonBaseTransl = { -57, 3377, 0 };
@@ -2315,15 +2357,12 @@ extern void DrawKafei() {
                           0);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawKamaro() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(YB_LIMB_MAX);
 
@@ -2350,12 +2389,13 @@ extern void DrawKamaro() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawKeaton() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(KEATON_LIMB_MAX);
 
@@ -2367,12 +2407,13 @@ extern void DrawKeaton() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawKotake() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gKotakeEyeOpenTex);
     SETUP_DRAW(KOTAKE_LIMB_MAX);
@@ -2388,12 +2429,13 @@ extern void DrawKotake() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawKoume() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gKoumeEyeOpenTex);
     SETUP_DRAW(KOUME_LIMB_MAX);
@@ -2409,12 +2451,13 @@ extern void DrawKoume() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawLotteryShopPerson() {
     f32 scale = 0.025f;
-    f32 yTrans = -600.0f;
+    f32 yTrans = -1300.0f;
     f32 flameScale = 4.0f;
     static AnimatedMaterial* lotteryAnim = (AnimatedMaterial*)Lib_SegmentedToVirtual((TexturePtr)gLotteryShopTexAnim);
 
@@ -2442,12 +2485,13 @@ extern void DrawLotteryShopPerson() {
     Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 500.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawLulu() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t mouthTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gLuluMouthClosedTex);
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gLuluEyeOpenTex);
@@ -2463,26 +2507,27 @@ extern void DrawLulu() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawMadameAroma() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3600.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(MADAME_AROMA_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    // JasonTODO: Pick a standing animation
     SETUP_FLEX_SKEL(MADAME_AROMA_LIMB_MAX, gMadameAromaSkel, object_al_Anim_00CA28);
 
     SkelAnime_DrawTransformFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1600.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnAob01_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -2503,7 +2548,7 @@ s32 EnAob01_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f*
 
 extern void DrawMamamuYan() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(MAMAMU_YAN_LIMB_MAX);
 
@@ -2520,12 +2565,13 @@ extern void DrawMamamuYan() {
                                    EnAob01_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawMarineResearcher() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(MARINE_RESEARCHER_LIMB_MAX);
 
@@ -2537,7 +2583,8 @@ extern void DrawMarineResearcher() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnDt_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -2549,9 +2596,9 @@ s32 EnDt_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* po
 
 extern void DrawMayorDotour() {
     f32 scale = 0.01f;
-    f32 yTrans = -3000.0f;
+    f32 yTrans = -2100.0f - 2000.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = 1000.0f;
+    f32 flameOffset = 2100.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDotourEyeOpenTex);
     static uintptr_t eyebrowTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gDotourEyebrowMidTex);
     SETUP_DRAW(OBJECT_DT_LIMB_MAX);
@@ -2568,15 +2615,12 @@ extern void DrawMayorDotour() {
                           EnDt_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawMikau() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t unkTexture1 = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_zog_Tex_024750);
     static uintptr_t unkTexture2 = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_zog_Tex_025F50);
@@ -2594,12 +2638,13 @@ extern void DrawMikau() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawMonkey() {
     f32 scale = 0.015f;
-    f32 yTrans = -1400.0f;
+    f32 yTrans = -2100.0f;
     f32 flameScale = 7.0f;
     static uintptr_t faceTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_mnk_Tex_015020);
     SETUP_DRAW(OBJECT_MNK_2_LIMB_MAX);
@@ -2613,12 +2658,13 @@ extern void DrawMonkey() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 900.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawMrBarten() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBartenEyeOpenTex);
     SETUP_DRAW(BARTEN_LIMB_MAX);
@@ -2633,37 +2679,71 @@ extern void DrawMrBarten() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
-extern void DrawPamelaAndFather() {
-    f32 scale = 0.015f;
-    f32 yTrans = -1400.0f;
-    f32 flameScale = 7.0f;
+void DrawPamela() {
     static uintptr_t unkTexture1 = (uintptr_t)object_pamera_Tex_0066E8;
     static uintptr_t unkTexture2 = (uintptr_t)object_pamera_Tex_0072E8;
     static uintptr_t unkTexture3 = (uintptr_t)object_pamera_Tex_0074E8;
     SETUP_DRAW(PAMELA_LIMB_MAX);
-
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
-    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(PAMELA_LIMB_MAX, gPamelaSkel, object_pamera_Anim_0005BC);
-
     gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_K0(unkTexture1));
     gSPSegment(POLY_OPA_DISP++, 0x09, SEGMENTED_TO_K0(unkTexture2));
     gSPSegment(POLY_OPA_DISP++, 0x0A, SEGMENTED_TO_K0(unkTexture3));
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
-
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+}
+
+void EnHgo_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* pos, Actor* thisx) {
+    if (limbIndex == PAMELAS_FATHER_HUMAN_LIMB_HEAD) {
+        OPEN_DISPS(play->state.gfxCtx);
+        gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gPamelasFatherHumanEyebrowsDL);
+        CLOSE_DISPS(play->state.gfxCtx);
+    }
+}
+
+void DrawPamelasFather() {
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gPamelasFatherHumanEyeOpenTex);
+    SETUP_DRAW(PAMELAS_FATHER_HUMAN_LIMB_MAX);
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    SETUP_FLEX_SKEL(PAMELAS_FATHER_HUMAN_LIMB_MAX, gPamelasFatherHumanSkel, gPamelasFatherArmsFoldedAnim);
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL,
+                          EnHgo_PostLimbDraw, NULL);
+    MATRIX_FINALIZE_AND_LOAD(POLY_OPA_DISP++, gPlayState->state.gfxCtx);
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+}
+
+extern void DrawPamelaAndFather() {
+    f32 scale = 0.01f;
+    f32 yTrans = -3200.0f;
+    f32 flameScale = 10.0f;
+    f32 flameOffset = 1200.0f;
+
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+
+    Matrix_Push();
+    Matrix_Translate(0, 0, -1000.0f, MTXMODE_APPLY);
+    DrawPamelasFather();
+    Matrix_Pop();
+
+    Matrix_Push();
+    Matrix_Translate(0, 0, 1000.0f, MTXMODE_APPLY);
+    DrawPamela();
+    Matrix_Pop();
+
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawPierre() {
     f32 scale = 0.009f;
-    f32 yTrans = -2400.0f;
+    f32 yTrans = -3600.0f;
     f32 flameScale = 11.0f;
-    f32 flameOffset = 400.0f;
+    f32 flameOffset = 1600.0f;
     SETUP_DRAW(OBJECT_KA_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -2674,10 +2754,7 @@ extern void DrawPierre() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnLiftNuts_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -2696,7 +2773,7 @@ s32 EnLiftNuts_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec
 
 extern void DrawPlaygroundScrub() {
     f32 scale = 0.008f;
-    f32 yTrans = -2600.0f;
+    f32 yTrans = -4000.0f;
     f32 flameScale = 12.0f;
     SETUP_DRAW(BUSINESS_SCRUB_LIMB_MAX);
 
@@ -2709,12 +2786,13 @@ extern void DrawPlaygroundScrub() {
                           EnLiftNuts_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1600.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawPostman() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t unkTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_mm_Tex_002950);
     SETUP_DRAW(OBJECT_MM_LIMB_MAX);
@@ -2730,12 +2808,13 @@ extern void DrawPostman() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawProfessorShikashi() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_bji_Tex_0049F0);
     SETUP_DRAW(SHIKASHI_LIMB_MAX);
@@ -2749,12 +2828,13 @@ extern void DrawProfessorShikashi() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawRomani() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)gRomaniEyeHappyTex;
     static uintptr_t mouthTexture = (uintptr_t)gRomaniMouthHappyTex;
@@ -2770,12 +2850,13 @@ extern void DrawRomani() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawRosaSisters() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)object_rz_Tex_00BC50);
     static AnimatedMaterial* rosaAnim =
@@ -2803,7 +2884,8 @@ extern void DrawRosaSisters() {
     Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnSuttari_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -2815,7 +2897,7 @@ s32 EnSuttari_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3
 
 extern void DrawSakon() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(OBJECT_BOJ_LIMB_MAX);
 
@@ -2831,7 +2913,8 @@ extern void DrawSakon() {
                                    EnSuttari_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnScopenuts_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -2847,7 +2930,7 @@ s32 EnScopenuts_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Ve
 
 extern void DrawScrubSalesman() {
     f32 scale = 0.008f;
-    f32 yTrans = -2400.0f;
+    f32 yTrans = -4000.0f;
     f32 flameScale = 12.0f;
     SETUP_DRAW(BUSINESS_SCRUB_LIMB_MAX);
 
@@ -2860,12 +2943,13 @@ extern void DrawScrubSalesman() {
                                    EnScopenuts_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1600.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawShiro() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(SOLDIER_LIMB_MAX);
 
@@ -2877,12 +2961,41 @@ extern void DrawShiro() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
-extern void DrawShootingGalleryGuy() {
+extern void DrawShootingGallerySwamp() {
     f32 scale = 0.007f;
-    f32 yTrans = -3400.0f;
+    f32 yTrans = -2600.0f - 2000.0f;
+    f32 flameScale = 14.0f;
+    static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gSwampShootingGalleryManEyeOpenTex);
+    SETUP_DRAW(BURLY_GUY_LIMB_MAX);
+
+    Gfx_SetupDL37_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+    SETUP_FLEX_SKEL(BURLY_GUY_LIMB_MAX, gBurlyGuySkel, gBurlyGuyChinScratchAnim);
+
+    gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
+    gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
+    f32 flameOffset = 2000.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
+}
+
+s32 EnSyatekiMan_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == BURLY_GUY_LIMB_HEAD) {
+        *dList = (Gfx*)gTownShootingGalleryManHeadDL;
+    }
+    return false;
+}
+
+extern void DrawShootingGalleryTown() {
+    f32 scale = 0.007f;
+    f32 yTrans = -2600.0f - 2000.0f;
     f32 flameScale = 14.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gTownShootingGalleryManEyeOpenTex);
     SETUP_DRAW(BURLY_GUY_LIMB_MAX);
@@ -2890,19 +3003,21 @@ extern void DrawShootingGalleryGuy() {
     Gfx_SetupDL37_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
-    SETUP_FLEX_SKEL(BURLY_GUY_LIMB_MAX, gBurlyGuySkel, gBurlyGuyHandsOnTableAnim);
+    SETUP_FLEX_SKEL(BURLY_GUY_LIMB_MAX, gBurlyGuySkel, gBurlyGuyHeadScratchLoopAnim);
 
     gSPSegment(POLY_OPA_DISP++, 0x08, eyeTexture);
     gSPSegment(POLY_OPA_DISP++, 0x09, eyeTexture);
-    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
+                          EnSyatekiMan_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 2000.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawShopkeeperBomb() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gBombShopkeeperEyeTex);
     SETUP_DRAW(BOMB_SHOPKEEPER_LIMB_MAX);
@@ -2916,7 +3031,8 @@ extern void DrawShopkeeperBomb() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnSob1_GoronShopkeeper_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
@@ -2929,7 +3045,7 @@ s32 EnSob1_GoronShopkeeper_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx*
 
 extern void DrawShopkeeperGoron() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3600.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gGoronEyeOpenTex);
     SETUP_DRAW(GORON_LIMB_MAX);
@@ -2944,7 +3060,8 @@ extern void DrawShopkeeperGoron() {
                           EnSob1_GoronShopkeeper_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1600.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnOssan_PartTimer_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot,
@@ -2957,7 +3074,7 @@ s32 EnOssan_PartTimer_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dLi
 
 extern void DrawShopkeeperPartTimer() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gAniOpenEyeTex);
     SETUP_DRAW(ANI_LIMB_MAX);
@@ -2972,7 +3089,8 @@ extern void DrawShopkeeperPartTimer() {
                           EnOssan_PartTimer_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 Gfx* EnSob1_EndDList(GraphicsContext* gfxCtx) {
@@ -2986,7 +3104,7 @@ Gfx* EnSob1_EndDList(GraphicsContext* gfxCtx) {
 
 extern void DrawShopkeeperZora() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gZoraEyeOpenTex);
     SETUP_DRAW(ZORA_LIMB_MAX);
@@ -3001,14 +3119,14 @@ extern void DrawShopkeeperZora() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawSoldier() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
-    f32 flameOffset = 0.0f;
     SETUP_DRAW(OBJECT_BAI_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -3019,10 +3137,8 @@ extern void DrawSoldier() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -3032,9 +3148,19 @@ s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
     return false;
 }
 
+void EnSth_PostLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3s* rot, Actor* thisx) {
+    if (limbIndex == STH_LIMB_HEAD) {
+        OPEN_DISPS(play->state.gfxCtx);
+
+        gSPDisplayList(POLY_OPA_DISP++, (Gfx*)gEnSthExtraHairDL);
+
+        CLOSE_DISPS(play->state.gfxCtx);
+    }
+}
+
 extern void DrawSpiderHouseOceanMan() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(STH_LIMB_MAX);
 
@@ -3046,10 +3172,11 @@ extern void DrawSpiderHouseOceanMan() {
     gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 0, 180, 110, 255));
     gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 90, 100, 130, 255));
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
-                          EnSth_OverrideLimbDraw, NULL, NULL);
+                          EnSth_OverrideLimbDraw, EnSth_PostLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawSpiderHouseSwampMan() {
@@ -3078,8 +3205,9 @@ extern void DrawSpiderHouseSwampMan() {
 extern void DrawSpiritHouseOwner() {
     f32 scale = 0.007f;
     f32 yTrans = -4000.0f;
+    f32 zTrans = -2000.0f;
     f32 flameScale = 14.0f;
-    f32 flameOffset = 1000.0f;
+    f32 flameOffset = 1200.0f;
     SETUP_DRAW(OBJECT_PS_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
@@ -3087,20 +3215,20 @@ extern void DrawSpiritHouseOwner() {
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(OBJECT_PS_LIMB_MAX, object_ps_Skel_007230, object_ps_Anim_00049C);
 
+    Matrix_Push();
+    Matrix_Translate(0, 0, zTrans, MTXMODE_APPLY);
     gDPSetEnvColor(POLY_OPA_DISP++, 255, 255, 255, 255);
     Scene_SetRenderModeXlu(gPlayState, 0, 1);
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
+    Matrix_Pop();
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawSwordsman() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(OBJECT_JS_LIMB_MAX);
 
@@ -3112,12 +3240,13 @@ extern void DrawSwordsman() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawTalkingGibdo() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     SETUP_DRAW(GIBDO_LIMB_MAX);
 
@@ -3131,7 +3260,8 @@ extern void DrawTalkingGibdo() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnBal_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -3143,9 +3273,9 @@ s32 EnBal_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
 
 extern void DrawTingle() {
     f32 scale = 0.02f;
-    f32 yTrans = -1000.0f;
+    f32 yTrans = -1600.0f;
     f32 flameScale = 5.0f;
-    f32 flameOffset = 0.0f;
+    f32 flameOffset = 600.0f;
     static uintptr_t eyeTexture = (uintptr_t)gTingleEyeOpenTex;
     SETUP_DRAW(TINGLE_LIMB_MAX);
 
@@ -3159,15 +3289,12 @@ extern void DrawTingle() {
                           EnBal_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    Matrix_Push();
-    Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
-    Matrix_Pop();
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawToiletHand() {
     f32 scale = 0.017f;
-    f32 yTrans = -1000.0f;
+    f32 yTrans = -1900.0f;
     f32 flameScale = 6.0f;
     SETUP_DRAW(TOILET_HAND_LIMB_MAX);
 
@@ -3179,12 +3306,13 @@ extern void DrawToiletHand() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 800.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawToto() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gTotoEyesOpenTex);
     SETUP_DRAW(OBJECT_ZM_LIMB_MAX);
@@ -3200,7 +3328,8 @@ extern void DrawToto() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 s32 EnShn_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
@@ -3212,7 +3341,7 @@ s32 EnShn_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
 
 extern void DrawTouristGuide() {
     f32 scale = 0.007f;
-    f32 yTrans = -3400.0f;
+    f32 yTrans = -2600.0f - 2000.0f;
     f32 flameScale = 14.0f;
     SETUP_DRAW(BURLY_GUY_LIMB_MAX);
 
@@ -3225,7 +3354,8 @@ extern void DrawTouristGuide() {
                                    EnShn_OverrideLimbDraw, NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 2000.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 void DrawTownspeopleReceptionist() {
@@ -3246,7 +3376,7 @@ void DrawTownspeopleJuggler() {
     SETUP_DRAW(OBJECT_BOJ_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    SETUP_FLEX_SKEL(OBJECT_BOJ_LIMB_MAX, object_boj_Skel_00C240, object_boj_Anim_002734);
+    SETUP_FLEX_SKEL(OBJECT_BOJ_LIMB_MAX, object_boj_Skel_00C240, object_boj_Anim_005CE4);
     gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 200, 0, 80, 0));
     gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 255, 255, 255, 0));
     gSPSegment(POLY_OPA_DISP++, 0x0A, unkTexture);
@@ -3271,9 +3401,8 @@ void DrawTownspeopleTreeMan() {
 }
 
 extern void DrawTownspeople() {
-    // JasonTODO: calibrate this
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
@@ -3296,12 +3425,13 @@ extern void DrawTownspeople() {
     DrawTownspeopleTreeMan();
     Matrix_Pop();
 
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 extern void DrawTreasureChestShopGirl() {
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gTreasureChestShopGalEyeOpenUpTex);
     SETUP_DRAW(TREASURE_CHEST_SHOP_GAL_LIMB_MAX);
@@ -3316,7 +3446,8 @@ extern void DrawTreasureChestShopGirl() {
                                    NULL, Shared_TransformLimbDraw, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }
 
 Gfx* func_80B99580(GraphicsContext* gfxCtx) {
@@ -3329,9 +3460,8 @@ Gfx* func_80B99580(GraphicsContext* gfxCtx) {
 }
 
 extern void DrawZora() {
-    // JasonTODO: calibrate this
     f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
+    f32 yTrans = -3200.0f;
     f32 flameScale = 10.0f;
     static uintptr_t eyeTexture = (uintptr_t)Lib_SegmentedToVirtual((TexturePtr)gZoraEyeOpenTex);
     SETUP_DRAW(ZORA_LIMB_MAX);
@@ -3346,5 +3476,6 @@ extern void DrawZora() {
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount, NULL, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
-    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
+    f32 flameOffset = 1200.0f;
+    DrawDisplacedEnLight({ 0, 255, 0 }, flameScale, flameOffset);
 }

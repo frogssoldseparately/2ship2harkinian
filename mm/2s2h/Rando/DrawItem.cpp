@@ -546,7 +546,8 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_SCRUB_SALESMEN,           DrawScrubSalesman },
     { RI_SOUL_NPC_SHARP,                    DrawComposerSharp },
     { RI_SOUL_NPC_SHIRO,                    DrawShiro },
-    { RI_SOUL_NPC_SHOOTING_GALLERY_GUYS,    DrawShootingGalleryGuy },
+    { RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP,   DrawShootingGallerySwamp },
+    { RI_SOUL_NPC_SHOOTING_GALLERY_TOWN,    DrawShootingGalleryTown },
     { RI_SOUL_NPC_SHOPKEEPER_BOMB,          DrawShopkeeperBomb },
     { RI_SOUL_NPC_SHOPKEEPER_GORON,         DrawShopkeeperGoron },
     { RI_SOUL_NPC_SHOPKEEPER_PARTTIMER,     DrawShopkeeperPartTimer },
@@ -829,7 +830,8 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_SCRUB_SALESMEN:
         case RI_SOUL_NPC_SHARP:
         case RI_SOUL_NPC_SHIRO:
-        case RI_SOUL_NPC_SHOOTING_GALLERY_GUYS:
+        case RI_SOUL_NPC_SHOOTING_GALLERY_SWAMP:
+        case RI_SOUL_NPC_SHOOTING_GALLERY_TOWN:
         case RI_SOUL_NPC_SHOPKEEPER_BOMB:
         case RI_SOUL_NPC_SHOPKEEPER_GORON:
         case RI_SOUL_NPC_SHOPKEEPER_PARTTIMER:
