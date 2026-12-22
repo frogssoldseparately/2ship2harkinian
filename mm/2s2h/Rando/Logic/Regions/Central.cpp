@@ -275,7 +275,7 @@ static RegisterShipInitFunc initFunc([]() {
             EXIT(ENTRANCE(LAUNDRY_POOL, 1),                 ENTRANCE(CURIOSITY_SHOP, 1), true)
         },
         .events = {
-            EVENT(RE_MEET_KAFEI, RANDO_EVENTS[RE_MAIL_LETTER_TO_KAFEI] && BETWEEN(TIME_DAY2_PM_04_00, TIME_NIGHT2_PM_10_00)),
+            EVENT(RE_MEET_KAFEI, RANDO_EVENTS[RE_MAIL_LETTER_TO_KAFEI] && HAS_NPC_SOUL(KAFEI) && HAS_NPC_SOUL(POSTMAN) && BETWEEN(TIME_DAY2_PM_04_00, TIME_NIGHT2_PM_10_00)),
         },
         .timeStayRestrictions = {
             STAY(TIME_NIGHT2_PM_10_00, false),

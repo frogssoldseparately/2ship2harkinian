@@ -245,8 +245,8 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
             }
             break;
         case RI_SOUL_NPC_SAKON:
-            if (sceneId == SCENE_AYASHIISHOP || sceneId == SCENE_TOWN) {
-                // Prevent Sakon from selling the Bigger Bomb Bag?
+            if (sceneId == SCENE_AYASHIISHOP || sceneId == SCENE_ICHIBA) {
+                // Sakon can't sell the Bigger Bomb Bag without someone to steal from and sell to.
                 return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN) || IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY);
             } else if (sceneId == SCENE_BACKTOWN) {
                 // Sakon doesn't wait on Bomb Shop Lady if she doesn't exist.
@@ -260,9 +260,10 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
             }
             break;
         case RI_SOUL_NPC_POSTMAN:
-            // JasonTODO: replace this with something better. This is a bit jank
-            if (sceneId == SCENE_YADOYA) {
-                // Prevent Postman from delivering Kafei's letter?
+            if ((sceneId == SCENE_YADOYA || sceneId == SCENE_ICHIBA || sceneId == SCENE_CLOCKTOWER ||
+                 sceneId == SCENE_TOWN) &&
+                CURRENT_DAY == 1 && CURRENT_TIME >= CLOCK_TIME(13, 0) && CURRENT_TIME <= CLOCK_TIME(15, 0)) {
+                // Postman can't deliver a letter if it was never mailed, or the recipient doesn't exist.
                 return IsNpcSoulMissing(RI_SOUL_NPC_KAFEI) || IsNpcSoulMissing(RI_SOUL_NPC_ANJU);
             }
             break;
