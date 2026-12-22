@@ -552,7 +552,8 @@ std::unordered_map<RandoItemId, std::function<void()>> npcSoulDrawMap = {
     { RI_SOUL_NPC_SHOPKEEPER_PARTTIMER,     DrawShopkeeperPartTimer },
     { RI_SOUL_NPC_SHOPKEEPER_ZORA,          DrawShopkeeperZora },
     { RI_SOUL_NPC_SOLDIERS,                 DrawSoldier },
-    { RI_SOUL_NPC_SPIDER_HOUSE_MEN,         DrawSpiderHouseMan },
+    { RI_SOUL_NPC_SPIDER_HOUSE_OCEAN_MAN,   DrawSpiderHouseOceanMan },
+    { RI_SOUL_NPC_SPIDER_HOUSE_SWAMP_MAN,   DrawSpiderHouseSwampMan },
     { RI_SOUL_NPC_SPIRIT_HOUSE_OWNER,       DrawSpiritHouseOwner },
     { RI_SOUL_NPC_SWORDSMAN,                DrawSwordsman },
     { RI_SOUL_NPC_TALKING_GIBDOS,           DrawTalkingGibdo },
@@ -834,7 +835,8 @@ void Rando::DrawItem(RandoItemId randoItemId, RandoCheckId randoCheckId, Actor* 
         case RI_SOUL_NPC_SHOPKEEPER_PARTTIMER:
         case RI_SOUL_NPC_SHOPKEEPER_ZORA:
         case RI_SOUL_NPC_SOLDIERS:
-        case RI_SOUL_NPC_SPIDER_HOUSE_MEN:
+        case RI_SOUL_NPC_SPIDER_HOUSE_OCEAN_MAN:
+        case RI_SOUL_NPC_SPIDER_HOUSE_SWAMP_MAN:
         case RI_SOUL_NPC_SPIRIT_HOUSE_OWNER:
         case RI_SOUL_NPC_SWORDSMAN:
         case RI_SOUL_NPC_TALKING_GIBDOS:

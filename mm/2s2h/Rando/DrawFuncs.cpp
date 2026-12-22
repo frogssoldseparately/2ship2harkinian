@@ -3025,18 +3025,6 @@ extern void DrawSoldier() {
     Matrix_Pop();
 }
 
-void DrawSpiderHouseCursedMan() {
-    static uintptr_t eyeTexture = (uintptr_t)object_ssh_Tex_001970;
-    SETUP_DRAW(OBJECT_SSH_LIMB_MAX);
-
-    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
-    SETUP_SKEL(OBJECT_SSH_LIMB_MAX, object_ssh_Skel_006470, object_ssh_Anim_001494);
-    gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_K0(eyeTexture));
-    SkelAnime_DrawOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, NULL, NULL, NULL);
-
-    CLOSE_DISPS(gPlayState->state.gfxCtx);
-}
-
 s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* pos, Vec3s* rot, Actor* thisx) {
     if (limbIndex == STH_LIMB_HEAD) {
         *dList = (Gfx*)gEnSthHeadDL;
@@ -3044,48 +3032,43 @@ s32 EnSth_OverrideLimbDraw(PlayState* play, s32 limbIndex, Gfx** dList, Vec3f* p
     return false;
 }
 
-void DrawSpiderHouseOceanMan() {
+extern void DrawSpiderHouseOceanMan() {
+    f32 scale = 0.01f;
+    f32 yTrans = -2000.0f;
+    f32 flameScale = 10.0f;
     SETUP_DRAW(STH_LIMB_MAX);
 
     Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
+    Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
+    Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
     SETUP_FLEX_SKEL(STH_LIMB_MAX, gSthSkel, gEnSthWaitAnim);
+
     gSPSegment(POLY_OPA_DISP++, 0x08, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 0, 180, 110, 255));
     gSPSegment(POLY_OPA_DISP++, 0x09, (uintptr_t)Gfx_EnvColor(gPlayState->state.gfxCtx, 90, 100, 130, 255));
     SkelAnime_DrawFlexOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, skelAnime.dListCount,
                           EnSth_OverrideLimbDraw, NULL, NULL);
 
     CLOSE_DISPS(gPlayState->state.gfxCtx);
+    DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });
 }
 
-extern void DrawSpiderHouseMan() {
-    // JasonTODO: calibrate this
-    // f32 scale = 0.025f;
-    // f32 yTrans = 0.0f;
-    // f32 flameScale = 4.0f;
-    // f32 flameOffset = -800.0f;
-    f32 scale = 0.01f;
-    f32 yTrans = -2000.0f;
-    f32 flameScale = 10.0f;
-    f32 flameOffset = 1000.0f;
+extern void DrawSpiderHouseSwampMan() {
+    f32 scale = 0.025f;
+    f32 yTrans = 0.0f;
+    f32 flameScale = 4.0f;
+    f32 flameOffset = -800.0f;
+    static uintptr_t eyeTexture = (uintptr_t)object_ssh_Tex_001970;
+    SETUP_DRAW(OBJECT_SSH_LIMB_MAX);
+
+    Gfx_SetupDL25_Opa(gPlayState->state.gfxCtx);
     Matrix_Scale(scale, scale, scale, MTXMODE_APPLY);
     Matrix_Translate(0, yTrans, 0, MTXMODE_APPLY);
+    SETUP_SKEL(OBJECT_SSH_LIMB_MAX, object_ssh_Skel_006470, object_ssh_Anim_001494);
 
-    // Cursed Man's really small. We need to correct for that individually.
-    Matrix_Push();
-    f32 cursedScale = CVarGetFloat(CVAR_COSMETIC("tempScale"), 1.0f);
-    f32 cursedYTrans = CVarGetFloat(CVAR_COSMETIC("tempY"), 0.0f);
-    Matrix_Scale(cursedScale, cursedScale, cursedScale, MTXMODE_APPLY);
-    Matrix_Translate(1000.0f, cursedYTrans, 0, MTXMODE_APPLY);
-    Matrix_RotateYS(DEG_TO_BINANG(90.0f), MTXMODE_APPLY);
-    DrawSpiderHouseCursedMan();
-    Matrix_Pop();
-    // Ocean Spider House Man
-    Matrix_Push();
-    Matrix_Translate(-1000.0f, 0, 0, MTXMODE_APPLY);
-    Matrix_RotateYS(DEG_TO_BINANG(-90.0f), MTXMODE_APPLY);
-    DrawSpiderHouseOceanMan();
-    Matrix_Pop();
+    gSPSegment(POLY_OPA_DISP++, 0x08, SEGMENTED_TO_K0(eyeTexture));
+    SkelAnime_DrawOpa(gPlayState, skelAnime.skeleton, skelAnime.jointTable, NULL, NULL, NULL);
 
+    CLOSE_DISPS(gPlayState->state.gfxCtx);
     Matrix_Push();
     Matrix_Translate(0, flameOffset, 0, MTXMODE_APPLY);
     DrawEnLight({ 0, 255, 0 }, { flameScale, flameScale, flameScale });

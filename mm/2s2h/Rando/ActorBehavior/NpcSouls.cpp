@@ -186,9 +186,6 @@ std::unordered_map<int16_t, RandoItemId> npcSoulMap = {
     { ACTOR_EN_STOP_HEISHI,  RI_SOUL_NPC_SOLDIERS },
     { ACTOR_EN_HEISHI,       RI_SOUL_NPC_SOLDIERS },
     { ACTOR_EN_BAISEN,       RI_SOUL_NPC_SOLDIERS },
-    // Spider House Men - Cursed Swamp and Ocean Spider House
-    { ACTOR_EN_SSH,          RI_SOUL_NPC_SPIDER_HOUSE_MEN },
-    { ACTOR_EN_STH,          RI_SOUL_NPC_SPIDER_HOUSE_MEN },
     // Spirit House Owner
     { ACTOR_EN_GB2,          RI_SOUL_NPC_SPIRIT_HOUSE_OWNER },
     // Swordsman
@@ -357,6 +354,13 @@ bool ShouldPreventComposerInit(Actor* actor) {
     return IsNpcSoulMissing(RI_SOUL_NPC_SHARP);
 }
 
+bool ShouldPreventEnSthInit(Actor* actor) {
+    if (gPlayState->sceneId == SCENE_KINSTA1) {
+        return IsNpcSoulMissing(RI_SOUL_NPC_SPIDER_HOUSE_SWAMP_MAN);
+    }
+    return IsNpcSoulMissing(RI_SOUL_NPC_SPIDER_HOUSE_OCEAN_MAN);
+}
+
 void Rando::ActorBehavior::InitNpcSoulsBehavior() {
     bool shouldRegister = IS_RANDO && RANDO_SAVE_OPTIONS[RO_SHUFFLE_NPC_SOULS];
 
@@ -402,6 +406,12 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
     // Flat and Sharp
     PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_PO_COMPOSER, ShouldPreventComposerInit(actor));
+
+    // Cursed Swamp Spider House Man
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_SSH, IsNpcSoulMissing(RI_SOUL_NPC_SPIDER_HOUSE_SWAMP_MAN));
+
+    // Ocean and Swamp Spider House Men
+    PREVENT_RELATED_ACTOR_UPDATE(ACTOR_EN_STH, ShouldPreventEnSthInit(actor));
 
     // Miscellaneous changes to accompany the presence/absense of various NPC's.
 
