@@ -9,6 +9,7 @@ extern "C" {
 #include "variables.h"
 #include "functions.h"
 
+#include "overlays/actors/ovl_Obj_Sound/z_obj_sound.h"
 #include "overlays/actors/ovl_En_Gm/z_en_gm.h"
 #include "overlays/actors/ovl_En_Al/z_en_al.h"
 #include "overlays/actors/ovl_En_Baba/z_en_baba.h"
@@ -423,8 +424,22 @@ void Rando::ActorBehavior::InitNpcSoulsBehavior() {
 
     // Miscellaneous changes to accompany the presence/absense of various NPC's.
 
-    // Flat's Tomb relies on having the Flat and Sharp soul. The tomb is made targetable by an action function, so
-    // supressing updates is all that's needed here.
+    // Modified MuteCarpenterSfx.cpp
+    COND_ID_HOOK(ShouldActorInit, ACTOR_OBJ_SOUND, shouldRegister, [](Actor* actor, bool* should) {
+        ObjSound* objSound = (ObjSound*)actor;
+        s16 sceneId = gPlayState->sceneId;
+
+        if (sceneId != SCENE_CLOCKTOWER && sceneId != SCENE_TOWN || !IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS)) {
+            return;
+        }
+
+        if ((objSound->actor.params & OBJ_SOUND_ID_MASK) == 16) {
+            *should = false;
+        }
+    });
+
+    // Flat's Tomb relies on having the Flat soul. The tomb is made targetable by an action function, so supressing
+    // updates is all that's needed here.
     COND_ID_HOOK(ShouldActorUpdate, ACTOR_BG_HAKA_TOMB, shouldRegister, [](Actor* actor, bool* should) {
         if (IsNpcSoulMissing(RI_SOUL_NPC_FLAT)) {
             *should = false;
