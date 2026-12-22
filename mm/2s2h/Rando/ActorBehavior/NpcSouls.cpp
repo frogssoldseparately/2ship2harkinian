@@ -235,11 +235,12 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
     switch (randoItemId) {
         case RI_SOUL_NPC_KAFEI:
             if (sceneId == SCENE_IKANA || sceneId == SCENE_SECOM) {
-                // Prevent Kafei from waiting outside Sakon's hideout?
+                // Kafei shouldn't know to wait outside Sakon's hideout unless he witnessed Sakon selling to the
+                // Curiosity Shop
                 return IsNpcSoulMissing(RI_SOUL_NPC_SAKON) || IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY) ||
                        IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN);
             } else if (sceneId == SCENE_ALLEY) {
-                // Prevent Kafei from receiving a letter?
+                // Kafei can't be delivered a letter if there's no postman to bring it.
                 return IsNpcSoulMissing(RI_SOUL_NPC_POSTMAN) && CURRENT_DAY == 2 && CURRENT_TIME > CLOCK_TIME(15, 0);
             }
             break;
@@ -248,13 +249,13 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
                 // Prevent Sakon from selling the Bigger Bomb Bag?
                 return IsNpcSoulMissing(RI_SOUL_NPC_CURIOSITY_SHOP_MAN) || IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY);
             } else if (sceneId == SCENE_BACKTOWN) {
-                // Prevent Sakon from waiting on Bomb Shop Lady?
+                // Sakon doesn't wait on Bomb Shop Lady if she doesn't exist.
                 return IsNpcSoulMissing(RI_SOUL_NPC_BOMB_SHOP_LADY);
             }
             break;
         case RI_SOUL_NPC_BOMB_SHOP_LADY:
             if (sceneId == SCENE_BACKTOWN) {
-                // Prevent Bomb Shop Lady from walking in North Clock Town?
+                // For simplicity, she doesn't walk through North Clock Town if there's no one to steal from her.
                 return IsNpcSoulMissing(RI_SOUL_NPC_SAKON);
             }
             break;
@@ -268,6 +269,7 @@ bool IsSpecialCaseActor(Actor* actor, RandoItemId randoItemId) {
         case RI_SOUL_NPC_CARPENTERS:
         case RI_SOUL_NPC_SOLDIERS:
             if (sceneId == SCENE_SONCHONOIE) {
+                // Prevents crashing dialogue
                 return IsNpcSoulMissing(RI_SOUL_NPC_MAYOR_DOTOUR) || IsNpcSoulMissing(RI_SOUL_NPC_CARPENTERS) ||
                        IsNpcSoulMissing(RI_SOUL_NPC_SOLDIERS);
             }
@@ -289,6 +291,7 @@ bool ShouldPreventNpcUpdate(Actor* actor, RandoItemId randoItemId) {
     return randoItemId != RI_UNKNOWN && (IsNpcSoulMissing(randoItemId) || IsSpecialCaseActor(actor, randoItemId));
 }
 
+// Aliens appear as multiple other NPCs, and should not be drawn if the respective soul isn't had.
 bool ShouldPreventEnInvadepohInit(Actor* actor) {
     u8 type = EN_INVADEPOH_GET_TYPE(actor);
     switch (type) {
@@ -306,6 +309,7 @@ bool ShouldPreventEnInvadepohInit(Actor* actor) {
     return false;
 }
 
+// All shops have the ACTOR_EN_OSSAN id, and need to be handled differently than most souls.
 bool ShouldPreventShopkeepersInit(Actor* actor) {
     s16 sceneId = gPlayState->sceneId;
     if (sceneId == SCENE_8ITEMSHOP) {
